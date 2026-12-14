@@ -8,6 +8,7 @@
   "jest.jestCommandLine": "npm run test --",
   "jest.runMode": "watch",
   "jest.rootPath": ".",
+  "js/ts.tsserver.experimental.enableProjectDiagnostics": true,
   "[prisma]": {
     "editor.defaultFormatter": "Prisma.prisma"
   },
