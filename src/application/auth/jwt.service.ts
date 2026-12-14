@@ -1,4 +1,4 @@
-import { JwtPayload } from "@/features/auth/domain/types/jwt-payload.type";
+import { JwtPayload } from "@/modules/auth/domain/types/jwt-payload.type";
 import { jwtVerify, SignJWT } from "jose";
 
 export interface JwtServicePort {

@@ -1,4 +1,4 @@
-import { Prettify } from "@/features/shared/types/prettify.type";
+import { Prettify } from "@/modules/shared/types/prettify.type";
 import { Item } from "@/src/domain/item/aggregates/item.aggregate";
 import { ItemSpecificationAssignmentDTO } from "./item-specification-assignment.dto";
 

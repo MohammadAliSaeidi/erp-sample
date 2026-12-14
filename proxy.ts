@@ -2,8 +2,8 @@ import { jwtService } from "@/src/application/auth/jwt.service";
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { resolveAdminAccessTokenCookieName } from "./features/auth/domain/lib/resolve-admin-access-token-cookie-name";
 import { getStoreSlugFromPath } from "./lib/utils/get-store-slug-from-path";
+import { resolveAdminAccessTokenCookieName } from "./modules/auth/domain/lib/resolve-admin-access-token-cookie-name";
 
 export async function proxy(request: NextRequest) {
 	const requestHeaders = new Headers(request.headers);

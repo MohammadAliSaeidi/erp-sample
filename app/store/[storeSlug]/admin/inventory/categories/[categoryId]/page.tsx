@@ -1,15 +1,15 @@
-import CategoryDetails from "@/src/interface/ui/category/components/category-details/category-details";
-import { CATEGORY_QUERY_KEYS } from "@/src/interface/ui/category/constants/query-keys";
+import { getQueryClient } from "@/lib/get-query-client";
+import { requireSsrAuth } from "@/modules/auth";
 import { categoryDeps } from "@/src/application/category/composition/category-deps";
 import { buildGetCategoryByIdRequest } from "@/src/application/category/composition/category-requests";
 import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
-import { getQueryClient } from "@/lib/get-query-client";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
-import { CATEGORY_SPECIFICATIONS_QUERY_KEYS } from "@/src/interface/ui/specification/constants/query-keys";
 import { specificationDeps } from "@/src/application/specification/composition/specification-deps";
 import { buildGetCategorySpecificationsRequest } from "@/src/application/specification/composition/specification-requests";
-import { requireSsrAuth } from "@/features/auth";
 import { buildStoreRequestContext } from "@/src/interface/http/build-store-request-context";
+import CategoryDetails from "@/src/interface/ui/category/components/category-details/category-details";
+import { CATEGORY_QUERY_KEYS } from "@/src/interface/ui/category/constants/query-keys";
+import { CATEGORY_SPECIFICATIONS_QUERY_KEYS } from "@/src/interface/ui/specification/constants/query-keys";
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 type CategoryDetailsProps = {
 	params: Promise<{

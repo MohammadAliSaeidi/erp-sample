@@ -1,4 +1,4 @@
-import { Permission } from "../../../features/auth/domain/types/permission.type";
+import { Permission } from "../../../modules/auth/domain/types/permission.type";
 
 // Use these constants in route definitions and tests instead of raw strings.
 // Auto-complete works, typos are caught at compile time.

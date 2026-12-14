@@ -1,5 +1,5 @@
-import { Permission } from "../../../features/auth/domain/types/permission.type";
+import { Permission } from "../../../modules/auth/domain/types/permission.type";
 
 export interface IPermissionRepositoryPort {
-  getByRoleId(roleId: string): Promise<Permission[]>;
+	getByRoleId(roleId: string): Promise<Permission[]>;
 }

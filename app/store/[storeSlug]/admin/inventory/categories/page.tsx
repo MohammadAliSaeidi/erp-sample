@@ -1,6 +1,6 @@
 import { URLS } from "@/constants/urls";
-import { requireSsrAuth } from "@/features/auth";
 import { getQueryClient } from "@/lib/get-query-client";
+import { requireSsrAuth } from "@/modules/auth";
 import { categoryDeps } from "@/src/application/category/composition/category-deps";
 import { buildListCategoriesRequest } from "@/src/application/category/composition/category-requests";
 import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";

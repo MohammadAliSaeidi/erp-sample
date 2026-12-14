@@ -1,11 +1,11 @@
-import { requireSsrAuth } from "@/features/auth";
-import List from "@/src/interface/ui/items/components/list";
+import { getQueryClient } from "@/lib/get-query-client";
+import { requireSsrAuth } from "@/modules/auth";
+import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
 import { itemDeps } from "@/src/application/item/composition/item-deps";
 import { buildGetItemsListRequest } from "@/src/application/item/composition/item-requests";
-import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
 import { ItemDTO } from "@/src/application/item/dto/item.dto";
 import { buildStoreRequestContext } from "@/src/interface/http/build-store-request-context";
-import { getQueryClient } from "@/lib/get-query-client";
+import List from "@/src/interface/ui/items/components/list";
 import { ITEM_QUERY_KEYS } from "@/src/interface/ui/items/constants/query-keys";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 

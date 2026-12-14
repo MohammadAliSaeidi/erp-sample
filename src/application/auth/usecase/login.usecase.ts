@@ -1,7 +1,7 @@
 import { getAdminAccessTokenCookieName } from "@/constants/token-names";
-import { Role } from "@/features/admin/domain/role";
-import { AdminAccessTokenPayload } from "@/features/shared/types/admin-access-token-payload";
 import { brand } from "@/lib/brand";
+import { Role } from "@/modules/admin/domain/role";
+import { AdminAccessTokenPayload } from "@/modules/shared/types/admin-access-token-payload";
 import { LoginInputDTO } from "@/src/application/auth/usecase/login-input-dto.type";
 import {
 	NotFoundError,

@@ -1,4 +1,4 @@
-import { resolveAuthContext } from "@/features/auth";
+import { resolveAuthContext } from "@/modules/auth";
 import { resolveCookieNameFromRequest as resolveCookieNameFromNextRequest } from "@/src/interface/http/resolve-cookie-name-from-request";
 import type { NextRequest } from "next/server";
 

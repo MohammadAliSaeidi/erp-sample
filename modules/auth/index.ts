@@ -1,6 +1,6 @@
-import { resolveAdminAccessTokenCookieName } from "@/features/auth/domain/lib/resolve-admin-access-token-cookie-name";
-import { AuthContext } from "@/features/auth/domain/types/auth-context.type";
-import { permissionService } from "@/features/auth/permission-service";
+import { resolveAdminAccessTokenCookieName } from "@/modules/auth/domain/lib/resolve-admin-access-token-cookie-name";
+import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
+import { permissionService } from "@/modules/auth/permission-service";
 import { jwtService } from "@/src/application/auth/jwt.service";
 import { buildJwtAuthContextResolver } from "@/src/application/auth/resolve-auth-context";
 import { UseCaseUnauthorizedError } from "@/src/application/shared/errors/use-case-errors";
