@@ -1,12 +1,12 @@
 import { adminAuthContextSchema } from "@/modules/auth/domain/schemas/auth-context.schema";
-import { IPermissionService } from "@/modules/auth/domain/services/permission.service";
+import { IPermissionService, permissionService } from "@/modules/auth/domain/services/permission.service";
 import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
-import { JwtServicePort } from "./jwt.service";
+import { jwtService, JwtServicePort } from "./jwt.service";
 
 export type ResolveAuthContext = (token: string | null) => Promise<AuthContext | null>;
 
 export function buildJwtAuthContextResolver(
-	jwtService: JwtServicePort,
+	jwtService: Pick<JwtServicePort, "verify">,
 	permissionService: Pick<IPermissionService, "getPermissions">,
 ): ResolveAuthContext {
 	return async (token: string | null): Promise<AuthContext | null> => {
@@ -35,3 +35,5 @@ export function buildJwtAuthContextResolver(
 		};
 	};
 }
+
+export const resolveAuthContext = buildJwtAuthContextResolver(jwtService, permissionService);

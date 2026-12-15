@@ -1,4 +1,5 @@
 import { IPermissionRepositoryPort } from "@/src/domain/permission/permission-repository.port";
+import { permissionRepositoryAdapter } from "@/src/infrastructure/database/adapters/permission/permission-repository.adapter";
 import { Permission } from "../types/permission.type";
 
 export interface IPermissionService {
@@ -44,3 +45,5 @@ export function buildPermissionService(
 
 	return { getPermissions, invalidate };
 }
+
+export const permissionService = buildPermissionService(permissionRepositoryAdapter);

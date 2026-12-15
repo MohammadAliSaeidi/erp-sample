@@ -1,8 +1,6 @@
 import { resolveAdminAccessTokenCookieName } from "@/modules/auth/domain/lib/resolve-admin-access-token-cookie-name";
 import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
-import { permissionService } from "@/modules/auth/permission-service";
-import { jwtService } from "@/src/application/auth/jwt.service";
-import { buildJwtAuthContextResolver } from "@/src/application/auth/resolve-auth-context";
+import { resolveAuthContext } from "@/src/application/auth/resolve-auth-context";
 import { UseCaseUnauthorizedError } from "@/src/application/shared/errors/use-case-errors";
 
 export { can } from "./domain/lib/can";
@@ -10,8 +8,6 @@ export { hasPermissions } from "./domain/lib/has-permissions";
 export { useAuthStore } from "./ui/auth-store";
 export { Gate } from "./ui/components/gate";
 export { ProtectedRoute } from "./ui/components/protected-route";
-
-export const resolveAuthContext = buildJwtAuthContextResolver(jwtService, permissionService);
 
 type RequireSsrAuthSource = {
 	storeSlug?: string;
