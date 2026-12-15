@@ -65,8 +65,8 @@ export const loginUsecase = defineUsecase<LoginInputDTO, LoginOperationResult, B
 
 		const cookieName = getAdminAccessTokenCookieName(input.storeSlug);
 		const tokenPayload: AdminAccessTokenPayload = {
-			sub: storeUser.storeUserId,
-			adminId: brand(storeUser.storeUserId),
+			sub: storeUser.id,
+			adminId: brand(storeUser.id),
 			storeId: brand(storeUser.storeId),
 			storeSlug: input.storeSlug,
 			grantsAll: storeUser.grantsAll,
