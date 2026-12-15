@@ -1,6 +1,5 @@
 import { getQueryClient } from "@/lib/get-query-client";
 import { createSpecificationSchema } from "@/src/application/specification/schema/create-specification.schema";
-import { CategoryId } from "@/src/domain/category/category-id";
 import { SpecificationValueType } from "@/src/domain/specification/specification-value-type.enum";
 import { createSpecificationAction } from "@/src/interface/actions/specification/create-specification.action";
 import SwitchField from "@/src/interface/ui/components/field/switch";
@@ -24,7 +23,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import { PlusIcon, TrashIcon } from "lucide-react";
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import {
 	Controller,
 	FormProvider,
@@ -49,17 +48,25 @@ export default function CreateSpecificationModal(props: CreateSpecificationModal
 	const form = useForm<z.input<typeof createSpecificationSchema>>({
 		resolver: zodResolver(createSpecificationSchema),
 		defaultValues: {
+			categoryId,
 			isPrimary: false,
 			isRequired: false,
-			categoryId: categoryId,
+			name: "",
+			specificationValues: [],
+			type: SpecificationValueType.STRING,
+		},
+		resetOptions: {
+			keepDirtyValues: true,
+		},
+		values: {
+			categoryId,
+			isPrimary: false,
+			isRequired: false,
+			name: "",
+			specificationValues: [],
+			type: SpecificationValueType.STRING,
 		},
 	});
-
-	const { setValue } = form;
-
-	useEffect(() => {
-		setValue("categoryId", categoryId as CategoryId);
-	}, [categoryId, setValue]);
 
 	const specType = useWatch({
 		control: form.control,
@@ -146,12 +153,12 @@ export default function CreateSpecificationModal(props: CreateSpecificationModal
 											<SelectTrigger
 												id="field-type"
 												aria-invalid={fieldState.invalid}
-												className="min-w-[120px]"
+												className="min-w-30"
 											>
 												<SelectValue placeholder="Select" />
 											</SelectTrigger>
 											<SelectContent position="item-aligned">
-												<SelectItem value={SpecificationValueType.STRING}>String</SelectItem>
+												<SelectItem value={SpecificationValueType.STRING}>Text</SelectItem>
 												<SelectItem value={SpecificationValueType.NUMBER}>Number</SelectItem>
 												<SelectItem value={SpecificationValueType.BOOLEAN}>Boolean</SelectItem>
 											</SelectContent>
