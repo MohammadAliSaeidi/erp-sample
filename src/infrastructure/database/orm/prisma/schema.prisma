@@ -187,22 +187,22 @@ model Address {
 }
 
 model StoreUser {
-  id           String    @id @default(uuid(7)) @db.Uuid
-  storeId      String    @db.Uuid
-  store        Store     @relation(fields: [storeId], references: [id])
-  roleId       String    @db.Uuid
-  role         Role      @relation(fields: [roleId], references: [id])
+  id           String     @id @default(uuid(7)) @db.Uuid
+  storeId      String     @db.Uuid
+  store        Store      @relation(fields: [storeId], references: [id])
   name         String
   username     String
   passwordHash String
-  isActive     Boolean   @default(true)
+  isActive     Boolean    @default(true)
   lastLoginAt  DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
   deletedAt    DateTime?
+  userRoles    UserRole[]
+  role         Role?      @relation(fields: [roleId], references: [id])
+  roleId       String?    @db.Uuid
 
   @@unique([storeId, username])
-  @@index([roleId])
 }
 
 model Permission {
@@ -223,8 +223,19 @@ model Role {
 
   permissions RolePermission[]
   users       StoreUser[]
+  userRoles   UserRole[]
 
   @@unique([storeId, name])
+}
+
+model UserRole {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  storeUserId String    @db.Uuid
+  storeUser   StoreUser @relation(fields: [storeUserId], references: [id])
+  roleId      String    @db.Uuid
+  role        Role      @relation(fields: [roleId], references: [id])
+
+  @@unique([storeUserId, roleId])
 }
 
 model RolePermission {
