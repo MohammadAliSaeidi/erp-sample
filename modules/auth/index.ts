@@ -11,18 +11,13 @@ export { useAuthStore } from "./ui/auth-store";
 export { Gate } from "./ui/components/gate";
 export { ProtectedRoute } from "./ui/components/protected-route";
 
-export const resolveAuthContext = buildJwtAuthContextResolver(
-	jwtService,
-	permissionService,
-);
+export const resolveAuthContext = buildJwtAuthContextResolver(jwtService, permissionService);
 
 type RequireSsrAuthSource = {
 	storeSlug?: string;
 };
 
-export async function getSsrAccessToken(
-	source: RequireSsrAuthSource = {},
-): Promise<string | null> {
+export async function getSsrAccessToken(source: RequireSsrAuthSource = {}): Promise<string | null> {
 	const { cookies } = await import("next/headers");
 	const cookieStore = await cookies();
 
@@ -36,9 +31,7 @@ export async function getSsrAccessToken(
 	return cookieStore.get(cookieName)?.value ?? null;
 }
 
-export async function requireSsrAuth(
-	source: RequireSsrAuthSource = {},
-): Promise<AuthContext> {
+export async function requireSsrAuth(source: RequireSsrAuthSource = {}): Promise<AuthContext> {
 	const token = await getSsrAccessToken(source);
 	const authContext = await resolveAuthContext(token);
 

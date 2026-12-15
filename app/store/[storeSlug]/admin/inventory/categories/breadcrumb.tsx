@@ -18,38 +18,18 @@ export default function Breadcrumb() {
 			<BreadcrumbList>
 				<BreadcrumbItem>
 					<BreadcrumbLink asChild>
-						<Link
-							href={
-								storeSlug
-									? URLS.STORE.ADMIN.DASHBOARD(storeSlug)
-									: "#"
-							}
-						>
-							Dashboard
-						</Link>
+						<Link href={storeSlug ? URLS.STORE.ADMIN.DASHBOARD(storeSlug) : "#"}>Dashboard</Link>
 					</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>
 					<BreadcrumbLink asChild>
-						<Link
-							href={
-								storeSlug
-									? URLS.STORE.ADMIN.INVENTORY.INDEX(
-											storeSlug,
-										)
-									: "#"
-							}
-						>
-							Inventory
-						</Link>
+						<Link href={storeSlug ? URLS.STORE.ADMIN.INVENTORY.INDEX(storeSlug) : "#"}>Inventory</Link>
 					</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>
-					<BreadcrumbLink className="text-primary">
-						Categories
-					</BreadcrumbLink>
+					<BreadcrumbLink className="text-primary">Categories</BreadcrumbLink>
 				</BreadcrumbItem>
 			</BreadcrumbList>
 		</BreadcrumbUIComponent>

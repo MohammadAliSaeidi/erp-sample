@@ -12,67 +12,60 @@ import type { IItemQueryPort } from "../port/item.query.port";
 import { StoreId } from "@/src/domain/store/store-id";
 
 export type EditItemInputDTO = {
-  id: string;
-  name?: string;
-  number?: string;
-  description?: string;
-  price?: number;
-  categoryId?: string;
-  specificationAssignments?: ReadonlyArray<{
-    specificationId: string;
-    specificationValueId: string;
-  }>;
+	id: string;
+	name?: string;
+	number?: string;
+	description?: string;
+	price?: number;
+	categoryId?: string;
+	specificationAssignments?: ReadonlyArray<{
+		specificationId: string;
+		specificationValueId: string;
+	}>;
 };
 
 export type EditItemUsecaseDeps = {
-  itemRepository: Pick<ItemRepositoryPort, "update">;
-  itemQuery: Pick<IItemQueryPort, "getItemDTOById">;
+	itemRepository: Pick<ItemRepositoryPort, "update">;
+	itemQuery: Pick<IItemQueryPort, "getItemDTOById">;
 };
 
-export const editItemUsecase = defineUsecase<
-  EditItemInputDTO,
-  ItemDTO | null,
-  StoreAuthContext,
-  EditItemUsecaseDeps
->(async (input, context, deps) => {
-  const storeId = brand<string, "StoreId">(context.storeId) as StoreId;
-  const itemId = brand<string, "ItemId">(input.id) as Item.Id;
+export const editItemUsecase = defineUsecase<EditItemInputDTO, ItemDTO | null, StoreAuthContext, EditItemUsecaseDeps>(
+	async (input, context, deps) => {
+		const storeId = brand<string, "StoreId">(context.storeId) as StoreId;
+		const itemId = brand<string, "ItemId">(input.id) as Item.Id;
 
-  const existingItem = await deps.itemQuery.getItemDTOById(itemId, storeId);
+		const existingItem = await deps.itemQuery.getItemDTOById(itemId, storeId);
 
-  if (!existingItem) {
-    throw new NotFoundError(`Item ${input.id} was not found`);
-  }
+		if (!existingItem) {
+			throw new NotFoundError(`Item ${input.id} was not found`);
+		}
 
-  const specificationAssignments = (
-    input.specificationAssignments ??
-    existingItem.specificationAssignments.map((assignment) => ({
-      specificationId: assignment.specification.id,
-      specificationValueId: assignment.specificationValue.id,
-    }))
-  ).map((assignment) => ({
-    specificationId: brand<string, SpecificationId>(
-      assignment.specificationId,
-    ) as SpecificationId,
-    specificationValueId: brand<string, SpecificationValueId>(
-      assignment.specificationValueId,
-    ) as SpecificationValueId,
-  }));
+		const specificationAssignments = (
+			input.specificationAssignments ??
+			existingItem.specificationAssignments.map((assignment) => ({
+				specificationId: assignment.specification.id,
+				specificationValueId: assignment.specificationValue.id,
+			}))
+		).map((assignment) => ({
+			specificationId: brand<string, SpecificationId>(assignment.specificationId) as SpecificationId,
+			specificationValueId: brand<string, SpecificationValueId>(
+				assignment.specificationValueId,
+			) as SpecificationValueId,
+		}));
 
-  const item = Item.update({
-    id: itemId,
-    name: input.name ?? existingItem.name,
-    number: input.number ?? existingItem.number,
-    description: input.description ?? existingItem.description ?? null,
-    price: input.price ?? existingItem.price,
-    categoryId: brand<string, CategoryId>(
-      input.categoryId ?? existingItem.categoryId!,
-    ) as CategoryId,
-    specificationAssignments,
-    isDeleted: existingItem.isDeleted,
-  });
+		const item = Item.update({
+			id: itemId,
+			name: input.name ?? existingItem.name,
+			number: input.number ?? existingItem.number,
+			description: input.description ?? existingItem.description ?? null,
+			price: input.price ?? existingItem.price,
+			categoryId: brand<string, CategoryId>(input.categoryId ?? existingItem.categoryId!) as CategoryId,
+			specificationAssignments,
+			isDeleted: existingItem.isDeleted,
+		});
 
-  const updatedItem = await deps.itemRepository.update(item, storeId);
+		const updatedItem = await deps.itemRepository.update(item, storeId);
 
-  return deps.itemQuery.getItemDTOById(updatedItem.id, storeId);
-});
+		return deps.itemQuery.getItemDTOById(updatedItem.id, storeId);
+	},
+);

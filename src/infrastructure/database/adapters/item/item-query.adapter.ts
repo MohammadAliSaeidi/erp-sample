@@ -10,73 +10,64 @@ import { itemListQuery } from "@/src/application/item/schema/item-list-query.sch
 import { itemWithRelationsInclude } from "./types";
 
 export interface IItemQueryAdapterBuilder {
-  (prismaDB: PrismaClient): IItemQueryPort;
+	(prismaDB: PrismaClient): IItemQueryPort;
 }
 
-export const buildItemRepositoryAdapter: IItemQueryAdapterBuilder = (
-  prismaDB: PrismaClient,
-) => {
-  return {
-    getItemDTOById: async (
-      itemId: ItemId,
-      storeId: StoreId,
-    ): Promise<ItemDTO | null> => {
-      const item = await prismaDB.item.findFirst({
-        where: {
-          id: itemId,
-          storeId,
-          deletedAt: null,
-        },
-        include: {
-          category: {
-            select: {
-              id: true,
-              name: true,
-            },
-          },
-          itemSpecificationValues: {
-            include: {
-              specification: {
-                select: {
-                  id: true,
-                  name: true,
-                  type: true,
-                  isPrimary: true,
-                  isRequired: true,
-                  isActive: true,
-                },
-              },
-              specificationValue: true,
-            },
-          },
-        },
-      });
+export const buildItemRepositoryAdapter: IItemQueryAdapterBuilder = (prismaDB: PrismaClient) => {
+	return {
+		getItemDTOById: async (itemId: ItemId, storeId: StoreId): Promise<ItemDTO | null> => {
+			const item = await prismaDB.item.findFirst({
+				where: {
+					id: itemId,
+					storeId,
+					deletedAt: null,
+				},
+				include: {
+					category: {
+						select: {
+							id: true,
+							name: true,
+						},
+					},
+					itemSpecificationValues: {
+						include: {
+							specification: {
+								select: {
+									id: true,
+									name: true,
+									type: true,
+									isPrimary: true,
+									isRequired: true,
+									isActive: true,
+								},
+							},
+							specificationValue: true,
+						},
+					},
+				},
+			});
 
-      if (!item) return null;
+			if (!item) return null;
 
-      return itemPrismaToDTOMapper.map(item);
-    },
+			return itemPrismaToDTOMapper.map(item);
+		},
 
-    getItemDTOList: async (storeId, query): Promise<ItemDTO[]> => {
-      const dynamicWhere = buildPrismaWhere(
-        query.filter,
-        itemListQuery.filterSpec,
-      );
+		getItemDTOList: async (storeId, query): Promise<ItemDTO[]> => {
+			const dynamicWhere = buildPrismaWhere(query.filter, itemListQuery.filterSpec);
 
-      const items = await prismaDB.item.findMany({
-        where: {
-          storeId,
-          ...dynamicWhere,
-        },
-        skip:
-          ((query.pagination?.page ?? 1) - 1) * (query.pagination?.limit ?? 20),
-        take: query.pagination?.limit ?? 20,
-        include: itemWithRelationsInclude,
-      });
+			const items = await prismaDB.item.findMany({
+				where: {
+					storeId,
+					...dynamicWhere,
+				},
+				skip: ((query.pagination?.page ?? 1) - 1) * (query.pagination?.limit ?? 20),
+				take: query.pagination?.limit ?? 20,
+				include: itemWithRelationsInclude,
+			});
 
-      return items.map(itemPrismaToDTOMapper.map);
-    },
-  };
+			return items.map(itemPrismaToDTOMapper.map);
+		},
+	};
 };
 
 export const itemQueryAdapter = buildItemRepositoryAdapter(prisma);

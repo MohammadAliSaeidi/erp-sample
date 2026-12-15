@@ -1,9 +1,6 @@
 import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
 import { itemDeps } from "@/src/application/item/composition/item-deps";
-import {
-	buildEditItemRequest,
-	buildGetItemByIdRequest,
-} from "@/src/application/item/composition/item-requests";
+import { buildEditItemRequest, buildGetItemByIdRequest } from "@/src/application/item/composition/item-requests";
 import { buildStoreRequestContext } from "@/src/interface/http/build-store-request-context";
 import { mapUsecaseErrorToResponse } from "@/src/interface/http/map-usecase-error-to-response";
 import { resolveAuthContextFromNextRequest } from "@/src/interface/http/resolve-auth-context-from-request";
@@ -14,21 +11,14 @@ type ItemRouteContext = {
 	params: Promise<{ itemId: string }>;
 };
 
-const getItemByIdHandler = async (
-	request: NextRequest,
-	context: ItemRouteContext,
-) => {
+const getItemByIdHandler = async (request: NextRequest, context: ItemRouteContext) => {
 	const authContext = await resolveAuthContextFromNextRequest(request);
 
 	try {
 		const { itemId } = await context.params;
 		const runner = buildUsecaseRunner();
 		const item = await runner.runWithInput(
-			buildGetItemByIdRequest(
-				{ itemId },
-				buildStoreRequestContext(authContext),
-				itemDeps.getById,
-			),
+			buildGetItemByIdRequest({ itemId }, buildStoreRequestContext(authContext), itemDeps.getById),
 		);
 
 		return NextResponse.json(item);
@@ -37,10 +27,7 @@ const getItemByIdHandler = async (
 	}
 };
 
-const updateItemHandler = async (
-	request: NextRequest,
-	context: ItemRouteContext,
-) => {
+const updateItemHandler = async (request: NextRequest, context: ItemRouteContext) => {
 	const authContext = await resolveAuthContextFromNextRequest(request);
 
 	try {
@@ -53,11 +40,7 @@ const updateItemHandler = async (
 
 		const runner = buildUsecaseRunner();
 		const updatedItem = await runner.runWithInput(
-			buildEditItemRequest(
-				rawInput,
-				buildStoreRequestContext(authContext),
-				itemDeps.edit,
-			),
+			buildEditItemRequest(rawInput, buildStoreRequestContext(authContext), itemDeps.edit),
 		);
 
 		return NextResponse.json(updatedItem);

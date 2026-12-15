@@ -13,15 +13,11 @@ describe("can", () => {
 	});
 
 	it("accepts an array of permissions and returns true when all are held", () => {
-		expect(
-			can(userPermissions, ["items:read", "categories:create"]),
-		).toBe(true);
+		expect(can(userPermissions, ["items:read", "categories:create"])).toBe(true);
 	});
 
 	it("returns false when the user is missing any one of the required permissions", () => {
-		expect(can(userPermissions, ["items:read", "items:create"])).toBe(
-			false,
-		);
+		expect(can(userPermissions, ["items:read", "items:create"])).toBe(false);
 	});
 
 	it("returns false for an empty user permissions list", () => {

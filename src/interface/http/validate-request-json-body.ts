@@ -2,9 +2,7 @@ import { JSONBodyValidationError } from "@/modules/shared/errors/json-body-valid
 import { extractBodyFromRequest } from "@/src/interface/http/extract-body";
 import { NextRequest } from "next/server";
 
-export async function validateRequestJsonBody<T>(
-	request: NextRequest,
-): Promise<T> {
+export async function validateRequestJsonBody<T>(request: NextRequest): Promise<T> {
 	try {
 		return await extractBodyFromRequest<T>(request);
 	} catch {

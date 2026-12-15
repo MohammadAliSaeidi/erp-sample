@@ -22,9 +22,7 @@ describe("Category aggregate", () => {
 	});
 
 	it("rejects empty name", () => {
-		expect(() => Category.create({ name: "   " })).toThrow(
-			DomainRequiredFieldError,
-		);
+		expect(() => Category.create({ name: "   " })).toThrow(DomainRequiredFieldError);
 	});
 
 	it("rehydrates from persistence with a known id", () => {

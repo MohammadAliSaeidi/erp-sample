@@ -11,10 +11,7 @@ export interface JwtServiceBuilder {
 }
 
 // Helper function to verify and cast the JWT payload
-const verifyAndCast = async (
-	input: string,
-	secret: Uint8Array,
-): Promise<JwtPayload | null> => {
+const verifyAndCast = async (input: string, secret: Uint8Array): Promise<JwtPayload | null> => {
 	try {
 		const { payload } = await jwtVerify(input, secret);
 		return payload as unknown as JwtPayload;
@@ -24,9 +21,7 @@ const verifyAndCast = async (
 };
 
 export const buildJwtService: JwtServiceBuilder = (secret: Uint8Array) => ({
-	sign: async (
-		payload: Omit<JwtPayload, "iat" | "exp">,
-	): Promise<string> => {
+	sign: async (payload: Omit<JwtPayload, "iat" | "exp">): Promise<string> => {
 		const signJWT = new SignJWT(payload as Record<string, unknown>)
 			.setProtectedHeader({ alg: "HS256" })
 			.setIssuedAt()

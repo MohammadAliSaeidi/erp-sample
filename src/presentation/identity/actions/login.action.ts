@@ -12,23 +12,14 @@ import {
 } from "@/src/interface/actions/map-usecase-error-to-action-result";
 import { buildPublicRequestContext } from "@/src/interface/http/build-public-request-context";
 
-export async function loginAction(
-	loginInput: LoginInputDTO,
-): Promise<ActionResult<null>> {
+export async function loginAction(loginInput: LoginInputDTO): Promise<ActionResult<null>> {
 	try {
 		const runner = buildUsecaseRunner();
 		const loginResult = await runner.runWithInput(
-			buildLoginRequest(
-				loginInput,
-				buildPublicRequestContext(),
-				loginDeps,
-			),
+			buildLoginRequest(loginInput, buildPublicRequestContext(), loginDeps),
 		);
 
-		await setTokenCookie(
-			loginResult.cookieName,
-			loginResult.tokenPayload,
-		);
+		await setTokenCookie(loginResult.cookieName, loginResult.tokenPayload);
 
 		return actionSuccess(null);
 	} catch (error) {

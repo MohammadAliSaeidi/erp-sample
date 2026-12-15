@@ -4,12 +4,12 @@ import { buildRedisSubscriber } from "./redis.js";
 import { buildRedisEventSubscriber } from "./adapters/redis-event-subscriber.adapter.js";
 
 export async function bootstrap(httpServer: HttpServer) {
-  const io = buildSocketServer(httpServer);
+	const io = buildSocketServer(httpServer);
 
-  const redisSubscriber = buildRedisSubscriber();
+	const redisSubscriber = buildRedisSubscriber();
 
-  const redisEventSubscriber = buildRedisEventSubscriber(redisSubscriber, io);
-  await redisEventSubscriber.start();
+	const redisEventSubscriber = buildRedisEventSubscriber(redisSubscriber, io);
+	await redisEventSubscriber.start();
 
-  return { io, redisSubscriber };
+	return { io, redisSubscriber };
 }

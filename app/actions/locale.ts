@@ -1,9 +1,6 @@
 "use server";
 
-import {
-	DEFAULT_LOCALE,
-	LOCALE_COOKIE,
-} from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALE_COOKIE } from "@/lib/i18n/config";
 import { cookies } from "next/headers";
 
 /**

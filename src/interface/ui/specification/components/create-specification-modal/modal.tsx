@@ -12,13 +12,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/src/presentation/shared/components/ui/dialog";
-import {
-	Field,
-	FieldContent,
-	FieldError,
-	FieldGroup,
-	FieldLabel,
-} from "@/src/presentation/shared/components/ui/field";
+import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/src/presentation/shared/components/ui/field";
 import { Input } from "@/src/presentation/shared/components/ui/input";
 import {
 	Select,
@@ -48,9 +42,7 @@ type CreateSpecificationModalProps = {
 	categoryId: string;
 };
 
-export default function CreateSpecificationModal(
-	props: CreateSpecificationModalProps,
-) {
+export default function CreateSpecificationModal(props: CreateSpecificationModalProps) {
 	const { categoryId } = props;
 	const [pending, startTransition] = useTransition();
 	const [open, setOpen] = useState(false);
@@ -91,8 +83,7 @@ export default function CreateSpecificationModal(
 			setOpen(false);
 			toast.success("Specification created successfully");
 			query.invalidateQueries({
-				queryKey:
-					CATEGORY_SPECIFICATIONS_QUERY_KEYS.list(categoryId),
+				queryKey: CATEGORY_SPECIFICATIONS_QUERY_KEYS.list(categoryId),
 			});
 		});
 	});
@@ -130,30 +121,16 @@ export default function CreateSpecificationModal(
 								name="name"
 								control={form.control}
 								render={({ field, fieldState }) => (
-									<Field
-										data-invalid={
-											fieldState.invalid
-										}
-									>
-										<FieldLabel htmlFor="field-name">
-											Name
-										</FieldLabel>
+									<Field data-invalid={fieldState.invalid}>
+										<FieldLabel htmlFor="field-name">Name</FieldLabel>
 										<Input
 											{...field}
 											id="field-name"
-											aria-invalid={
-												fieldState.invalid
-											}
+											aria-invalid={fieldState.invalid}
 											placeholder="Specification name"
 											autoComplete="off"
 										/>
-										{fieldState.invalid && (
-											<FieldError
-												errors={[
-													fieldState.error,
-												]}
-											/>
-										)}
+										{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 									</Field>
 								)}
 							/>
@@ -161,81 +138,34 @@ export default function CreateSpecificationModal(
 								name="type"
 								control={form.control}
 								render={({ field, fieldState }) => (
-									<Field
-										orientation="responsive"
-										data-invalid={
-											fieldState.invalid
-										}
-									>
+									<Field orientation="responsive" data-invalid={fieldState.invalid}>
 										<FieldContent>
-											<FieldLabel htmlFor="form-rhf-select-language">
-												Type
-											</FieldLabel>
+											<FieldLabel htmlFor="form-rhf-select-language">Type</FieldLabel>
 										</FieldContent>
-										<Select
-											name={field.name}
-											value={field.value}
-											onValueChange={
-												field.onChange
-											}
-										>
+										<Select name={field.name} value={field.value} onValueChange={field.onChange}>
 											<SelectTrigger
 												id="field-type"
-												aria-invalid={
-													fieldState.invalid
-												}
+												aria-invalid={fieldState.invalid}
 												className="min-w-[120px]"
 											>
 												<SelectValue placeholder="Select" />
 											</SelectTrigger>
 											<SelectContent position="item-aligned">
-												<SelectItem
-													value={
-														SpecificationValueType.STRING
-													}
-												>
-													String
-												</SelectItem>
-												<SelectItem
-													value={
-														SpecificationValueType.NUMBER
-													}
-												>
-													Number
-												</SelectItem>
-												<SelectItem
-													value={
-														SpecificationValueType.BOOLEAN
-													}
-												>
-													Boolean
-												</SelectItem>
+												<SelectItem value={SpecificationValueType.STRING}>String</SelectItem>
+												<SelectItem value={SpecificationValueType.NUMBER}>Number</SelectItem>
+												<SelectItem value={SpecificationValueType.BOOLEAN}>Boolean</SelectItem>
 											</SelectContent>
 										</Select>
-										{fieldState.invalid && (
-											<FieldError
-												errors={[
-													fieldState.error,
-												]}
-											/>
-										)}
+										{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 									</Field>
 								)}
 							/>
-							<SwitchField<
-								z.input<
-									typeof createSpecificationSchema
-								>
-							>
+							<SwitchField<z.input<typeof createSpecificationSchema>>
 								label={"Primary"}
 								name="isPrimary"
 								switchProps={{ id: "field-is-primary" }}
 							/>
-							<SwitchField<
-								z.input<
-									typeof createSpecificationSchema
-								>
-							>
+							<SwitchField<z.input<typeof createSpecificationSchema>>
 								label={"Required"}
 								name="isRequired"
 								switchProps={{
@@ -247,12 +177,7 @@ export default function CreateSpecificationModal(
 					</FormProvider>
 				</form>
 				<DialogFooter>
-					<Button
-						className="w-full"
-						type="submit"
-						form="create-specification-form"
-						loading={pending}
-					>
+					<Button className="w-full" type="submit" form="create-specification-form" loading={pending}>
 						Create
 					</Button>
 				</DialogFooter>
@@ -278,8 +203,7 @@ function SpecValuesSection(props: SpecValuesSectionProps) {
 	const specificationValuesErrors = errors?.specificationValues;
 
 	const arrayError = !Array.isArray(specificationValuesErrors)
-		? (specificationValuesErrors?.root?.message ??
-			specificationValuesErrors?.message)
+		? (specificationValuesErrors?.root?.message ?? specificationValuesErrors?.message)
 		: undefined;
 
 	const { fields, append, remove } = useFieldArray({
@@ -293,8 +217,7 @@ function SpecValuesSection(props: SpecValuesSectionProps) {
 		return (
 			<FieldGroup>
 				<div className="text-sm text-muted-foreground">
-					Boolean specifications accept true/false values
-					automatically.
+					Boolean specifications accept true/false values automatically.
 				</div>
 			</FieldGroup>
 		);
@@ -303,15 +226,10 @@ function SpecValuesSection(props: SpecValuesSectionProps) {
 	return (
 		<FieldGroup>
 			<div className="max-h-56 overflow-y-auto space-y-2 pr-1">
-				{arrayError && (
-					<FieldError errors={[{ message: arrayError }]} />
-				)}
+				{arrayError && <FieldError errors={[{ message: arrayError }]} />}
 
 				{fields.map((field, index) => (
-					<div
-						key={field.id}
-						className="flex items-center gap-2"
-					>
+					<div key={field.id} className="flex items-center gap-2">
 						<Controller
 							name={`specificationValues.${index}.value`}
 							control={form.control}
@@ -319,49 +237,24 @@ function SpecValuesSection(props: SpecValuesSectionProps) {
 								<Field>
 									<Input
 										{...field}
-										value={normalizeValue(
-											field.value,
-											specType,
-										)}
+										value={normalizeValue(field.value, specType)}
 										type={inputType(specType)}
-										placeholder={placeholderText(
-											specType,
-										)}
-										onChange={(e) =>
-											field.onChange(
-												parseValue(
-													e.target.value,
-													specType,
-												),
-											)
-										}
-										aria-invalid={
-											fieldState.invalid
-										}
+										placeholder={placeholderText(specType)}
+										onChange={(e) => field.onChange(parseValue(e.target.value, specType))}
+										aria-invalid={fieldState.invalid}
 									/>
-									<FieldError
-										errors={[fieldState.error]}
-									/>
+									<FieldError errors={[fieldState.error]} />
 								</Field>
 							)}
 						/>
-						<Button
-							type="button"
-							variant="outline"
-							size="icon"
-							onClick={() => remove(index)}
-						>
+						<Button type="button" variant="outline" size="icon" onClick={() => remove(index)}>
 							<TrashIcon className="w-4 h-4" />
 						</Button>
 					</div>
 				))}
 			</div>
 
-			<Button
-				type="button"
-				variant="outline"
-				onClick={() => append({ value: defaultValue(specType) })}
-			>
+			<Button type="button" variant="outline" onClick={() => append({ value: defaultValue(specType) })}>
 				<PlusIcon className="w-4 h-4 mr-2" />
 				Add value
 			</Button>
@@ -381,14 +274,9 @@ function defaultValue(type: SpecificationValueType) {
 	return type === SpecificationValueType.NUMBER ? 0 : "";
 }
 
-function normalizeValue(
-	value: string | number | boolean | undefined,
-	type: SpecificationValueType,
-) {
+function normalizeValue(value: string | number | boolean | undefined, type: SpecificationValueType) {
 	if (typeof value === "boolean") return "";
-	return type === SpecificationValueType.NUMBER
-		? Number(value)
-		: String(value);
+	return type === SpecificationValueType.NUMBER ? Number(value) : String(value);
 }
 
 function parseValue(raw: string, type: SpecificationValueType) {

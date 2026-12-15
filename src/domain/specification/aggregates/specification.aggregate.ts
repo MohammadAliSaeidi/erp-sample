@@ -1,10 +1,6 @@
 import { brand } from "@/lib/brand";
 import { CategoryId } from "@/src/domain/category/category-id";
-import {
-	Aggregate as AggregateBase,
-	AggregateId,
-	createAggregateFactory,
-} from "@/src/domain/core/entity";
+import { Aggregate as AggregateBase, AggregateId, createAggregateFactory } from "@/src/domain/core/entity";
 import { DomainRequiredFieldError } from "@/src/domain/core/errors/validation.error";
 import { SpecificationValueId } from "@/src/domain/specification/specification-value-id";
 import { SpecificationValueType } from "@/src/domain/specification/specification-value-type.enum";
@@ -48,10 +44,7 @@ export namespace Specification {
 		generateValueId?: () => string;
 	};
 
-	type RehydrateProps = Omit<
-		CreateProps,
-		"generateValueId" | "categoryId"
-	> & {
+	type RehydrateProps = Omit<CreateProps, "generateValueId" | "categoryId"> & {
 		id: Id;
 		categoryId: CategoryId | null;
 		specificationValues: readonly SpecificationValueData[];
@@ -62,7 +55,9 @@ export namespace Specification {
 		validate: (props) => {
 			const issues = [];
 			if (!props.name.trim()) issues.push(new DomainRequiredFieldError("name"));
-			if (new Set(props.specificationValues.map((v) => String(v.value))).size !== props.specificationValues.length) {
+			if (
+				new Set(props.specificationValues.map((v) => String(v.value))).size !== props.specificationValues.length
+			) {
 				issues.push(new DomainRequiredFieldError("specificationValues"));
 			}
 			return issues;
@@ -73,16 +68,11 @@ export namespace Specification {
 		}),
 	});
 
-	function assertValuesMatchType(
-		type: SpecificationValueType,
-		values: readonly SpecificationValueData[],
-	): void {
+	function assertValuesMatchType(type: SpecificationValueType, values: readonly SpecificationValueData[]): void {
 		if (type === SpecificationValueType.BOOLEAN) {
 			values.forEach((specValue) => {
 				if (typeof specValue.value !== "boolean") {
-					throw new Error(
-						"All Spec Values must be boolean if the spec type is boolean",
-					);
+					throw new Error("All Spec Values must be boolean if the spec type is boolean");
 				}
 			});
 		}
@@ -90,9 +80,7 @@ export namespace Specification {
 		if (type === SpecificationValueType.NUMBER) {
 			values.forEach((specValue) => {
 				if (typeof specValue.value !== "number") {
-					throw new Error(
-						"All Spec Values must be number if the spec type is number",
-					);
+					throw new Error("All Spec Values must be number if the spec type is number");
 				}
 			});
 		}
@@ -100,13 +88,10 @@ export namespace Specification {
 		if (type === SpecificationValueType.STRING) {
 			values.forEach((specValue) => {
 				if (typeof specValue.value !== "string") {
-					throw new Error(
-						"All Spec Values must be string if the spec type is string",
-					);
+					throw new Error("All Spec Values must be string if the spec type is string");
 				}
 			});
 		}
-
 	}
 
 	export function create(props: CreateProps): Aggregate {
@@ -114,16 +99,11 @@ export namespace Specification {
 			throw new DomainRequiredFieldError("name");
 		}
 
-		const generateValueId =
-			props.generateValueId ?? (() => crypto.randomUUID());
-		const specificationValues = props.specificationValues.map(
-			(specValue) => ({
-				id: brand<string, "SpecificationValueId">(
-					generateValueId(),
-				) as SpecificationValueId,
-				value: specValue.value,
-			}),
-		);
+		const generateValueId = props.generateValueId ?? (() => crypto.randomUUID());
+		const specificationValues = props.specificationValues.map((specValue) => ({
+			id: brand<string, "SpecificationValueId">(generateValueId()) as SpecificationValueId,
+			value: specValue.value,
+		}));
 
 		assertValuesMatchType(props.type, specificationValues);
 

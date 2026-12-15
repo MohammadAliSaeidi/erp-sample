@@ -6,26 +6,23 @@ import { createApiClient } from "@/lib/api-client";
 import { ClientRedirectHandler } from "@/lib/api-client/handlers/client-redirect-handler";
 
 type SpecificationsListProps = {
-  categoryId: string;
+	categoryId: string;
 };
 
 export default function SpecificationsList(props: SpecificationsListProps) {
-  const { categoryId } = props;
+	const { categoryId } = props;
 
-  const apiClient = createApiClient({
-    redirectHandler: new ClientRedirectHandler(),
-  });
+	const apiClient = createApiClient({
+		redirectHandler: new ClientRedirectHandler(),
+	});
 
-  const { data: specifications } = useGetCategorySpecificationsQuery(
-    categoryId,
-    apiClient,
-  );
+	const { data: specifications } = useGetCategorySpecificationsQuery(categoryId, apiClient);
 
-  return (
-    <>
-      {specifications?.map((specification) => (
-        <SpecificationListItem key={specification.id} {...specification} />
-      ))}
-    </>
-  );
+	return (
+		<>
+			{specifications?.map((specification) => (
+				<SpecificationListItem key={specification.id} {...specification} />
+			))}
+		</>
+	);
 }

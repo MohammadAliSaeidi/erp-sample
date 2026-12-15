@@ -1,8 +1,4 @@
-import {
-	Aggregate as AggregateBase,
-	AggregateId,
-	createAggregateFactory,
-} from "@/src/domain/core/entity";
+import { Aggregate as AggregateBase, AggregateId, createAggregateFactory } from "@/src/domain/core/entity";
 import { DomainRequiredFieldError } from "@/src/domain/core/errors/validation.error";
 
 export namespace Category {
@@ -64,10 +60,7 @@ export namespace Category {
 		});
 	}
 
-	export function withChanges(
-		entity: Aggregate,
-		patch: Partial<Data>,
-	): Aggregate {
+	export function withChanges(entity: Aggregate, patch: Partial<Data>): Aggregate {
 		return factory.fromPersistence({
 			id: entity.id,
 			name: entity.name,

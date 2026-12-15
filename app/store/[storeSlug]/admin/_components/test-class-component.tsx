@@ -29,9 +29,7 @@ export class MyClassComponent extends Component {
 		return (
 			<div>
 				<h1>My Class Component</h1>
-				<button onClick={() => this.handleAddCounter()}>
-					add count
-				</button>
+				<button onClick={() => this.handleAddCounter()}>add count</button>
 				<p>Count: {this.state.counter}</p>
 			</div>
 		);

@@ -1,17 +1,11 @@
-const tabs = ['overview', 'specifications', 'items', 'documents', 'photos'] as const
+const tabs = ["overview", "specifications", "items", "documents", "photos"] as const;
 
-type TabsContentProps = {
-
-}
+type TabsContentProps = {};
 
 export default function TabsContent() {
-  // const { value } = 
+	// const { value } =
 }
 
-type TabABC = {
-  
-}
+type TabABC = {};
 
-export const useTabsContrller = () => {
-  
-}
+export const useTabsContrller = () => {};

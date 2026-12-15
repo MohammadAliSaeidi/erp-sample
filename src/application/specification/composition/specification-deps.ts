@@ -4,11 +4,11 @@ import { specificationRepositoryAdapter } from "@/src/infrastructure/database/ad
 import { uuid7GeneratorAdapter } from "@/lib/id-generator/uuid-generator.adapter";
 
 export const specificationDeps = {
-  create: {
-    idGenerator: uuid7GeneratorAdapter,
-    specificationRepository: specificationRepositoryAdapter,
-  } satisfies CreateSpecificationUsecaseDeps,
-  listByCategory: {
-    specificationRepository: specificationRepositoryAdapter,
-  } satisfies GetCategorySpecificationsUsecaseDeps,
+	create: {
+		idGenerator: uuid7GeneratorAdapter,
+		specificationRepository: specificationRepositoryAdapter,
+	} satisfies CreateSpecificationUsecaseDeps,
+	listByCategory: {
+		specificationRepository: specificationRepositoryAdapter,
+	} satisfies GetCategorySpecificationsUsecaseDeps,
 };

@@ -16,21 +16,21 @@ Request Params → Zod Validation → QueryDefinition → buildPrismaWhere() →
 
 ### Step 1 — Request arrives (Server Action / API Route)
 
-``` typescript
+```typescript
 // app/api/items/route.ts
 const raw = Object.fromEntries(new URL(request.url).searchParams);
 ```
 
 ### Step 2 — Validate with Zod
 
-``` typescript
+```typescript
 const input = itemListQueryInputSchema.parse(raw);
 // throws ZodError with structured messages if invalid
 ```
 
 ### Step 3 — Usecase
 
-``` typescript
+```typescript
 // get-items-list.usecase.ts
 async execute(input: ItemListQueryInput) {
   return this.itemQueryPort.findMany(input);
@@ -39,7 +39,7 @@ async execute(input: ItemListQueryInput) {
 
 ### Step 4 — Repository Adapter
 
-``` typescript
+```typescript
 // item-query.adapter.ts
 async findMany(query: ItemListQueryInput) {
   const where = buildPrismaWhere(query, itemListQuery);
@@ -75,8 +75,8 @@ map(item: ItemWithRelations): ItemDTO {
 
 ## Supported Filter Operators
 
-| Type    | Operators|
-|---------|------------------------------------------------|
+| Type    | Operators                                      |
+| ------- | ---------------------------------------------- |
 | string  | `equals`, `contains`, `startsWith`, `endsWith` |
 | number  | `equals`, `gt`, `gte`, `lt`, `lte`, `between`  |
 | boolean | `equals`                                       |
@@ -94,21 +94,18 @@ Use `defineQueryFromFields()` and keep everything in one place:
 
 ```typescript
 export const itemListQuery = defineQueryFromFields<Prisma.ItemWhereInput>()({
-  price: { type: "number", dbField: "price" },
-  categoryId: { type: "string", dbField: "categoryId" },
-  isDeleted: {
-    type: "boolean",
-    toWhere: (input) =>
-      input.eq
-        ? { deletedAt: { not: null } }
-        : { deletedAt: null },
-  },
+	price: { type: "number", dbField: "price" },
+	categoryId: { type: "string", dbField: "categoryId" },
+	isDeleted: {
+		type: "boolean",
+		toWhere: (input) => (input.eq ? { deletedAt: { not: null } } : { deletedAt: null }),
+	},
 });
 ```
 
 You can still use low-level `defineQuery()` when you need full manual control.
 
-``` typescript
+```typescript
 // Before
 fields: { name: { type: 'string', prismaField: 'name' } }
 
@@ -118,28 +115,29 @@ fields: {
   category: { type: 'string', prismaField: 'categoryId' },  // ← added
 }
 ```
+
 ---
 
 ## Removed / Replaced Files
 
-| Old File                    | Replaced By                          |
-|-----------------------------|--------------------------------------|
-| `define-filter-schema.ts`   | `defineQuery()` factory              |
-| `define-filter-map.ts`      | removed (merged into `defineQuery`)  |
-| `define-filter-spec.ts`     | `defineQuery()` factory              |
-| `default-condition-builders.ts` | `prisma-where.builder.ts`        |
-| `filter-inputs.types.ts`    | `filter.types.ts`                    |
-| `filters.types.ts`          | `filter.types.ts`                    |
+| Old File                        | Replaced By                         |
+| ------------------------------- | ----------------------------------- |
+| `define-filter-schema.ts`       | `defineQuery()` factory             |
+| `define-filter-map.ts`          | removed (merged into `defineQuery`) |
+| `define-filter-spec.ts`         | `defineQuery()` factory             |
+| `default-condition-builders.ts` | `prisma-where.builder.ts`           |
+| `filter-inputs.types.ts`        | `filter.types.ts`                   |
+| `filters.types.ts`              | `filter.types.ts`                   |
 
 ---
 
 ## Design Principles
 
-| Principle   | Application|
-|-------------|--------------------------------------------------------------------------|
-| **SRP**     | Each file has one job: types, schema, builder, adapter, mapper           |
-| **DRY**     | `defineQuery` is the single source of truth for a feature's filter shape |
-| **DI**      | Usecase depends on port interface, not Prisma directly|
-| **SoC**     | Validation, query building, and data mapping are fully separated         |
-| **KISS**    | No abstract base classes; plain functions and objects                    |
+| Principle       | Application                                                                 |
+| --------------- | --------------------------------------------------------------------------- |
+| **SRP**         | Each file has one job: types, schema, builder, adapter, mapper              |
+| **DRY**         | `defineQuery` is the single source of truth for a feature's filter shape    |
+| **DI**          | Usecase depends on port interface, not Prisma directly                      |
+| **SoC**         | Validation, query building, and data mapping are fully separated            |
+| **KISS**        | No abstract base classes; plain functions and objects                       |
 | **Type Safety** | No `any` casts; `satisfies` and `Prisma.ItemGetPayload` enforce correctness |

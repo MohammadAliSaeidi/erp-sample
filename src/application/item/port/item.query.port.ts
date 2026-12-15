@@ -5,9 +5,6 @@ import { ItemDTO } from "@/src/application/item/dto/item.dto";
 
 // we return DTO instead of domain model, so we must put this port in the application layer
 export interface IItemQueryPort {
-  getItemDTOById(itemId: ItemId, storeId: StoreId): Promise<ItemDTO | null>;
-  getItemDTOList(
-    storeId: StoreId,
-    filterParams: ItemListQueryInput,
-  ): Promise<ItemDTO[]>;
+	getItemDTOById(itemId: ItemId, storeId: StoreId): Promise<ItemDTO | null>;
+	getItemDTOList(storeId: StoreId, filterParams: ItemListQueryInput): Promise<ItemDTO[]>;
 }

@@ -1,10 +1,6 @@
 import { requireSsrAuth } from "@/modules/auth";
 import { runUsecase } from "@/modules/shared/application/run-use-case";
-import {
-	AuthenticatedUsecaseDefinition,
-	UsecaseInput,
-	UsecaseResult,
-} from "@/modules/shared/application/use-case";
+import { AuthenticatedUsecaseDefinition, UsecaseInput, UsecaseResult } from "@/modules/shared/application/use-case";
 import {
 	ActionResult,
 	actionSuccess,
@@ -16,9 +12,7 @@ export type RunAuthenticatedActionAuth = {
 	storeSlug?: string;
 };
 
-export type RunAuthenticatedActionParams<
-	TDef extends AuthenticatedUsecaseDefinition<ZodType, unknown>,
-> = {
+export type RunAuthenticatedActionParams<TDef extends AuthenticatedUsecaseDefinition<ZodType, unknown>> = {
 	useCase: TDef;
 	input: UsecaseInput<TDef>;
 	auth?: RunAuthenticatedActionAuth;
@@ -27,9 +21,7 @@ export type RunAuthenticatedActionParams<
 /**
  * Server-action transport adapter: resolve SSR auth, run use case, map to ActionResult.
  */
-export async function runAuthenticatedAction<
-	TDef extends AuthenticatedUsecaseDefinition<ZodType, unknown>,
->(
+export async function runAuthenticatedAction<TDef extends AuthenticatedUsecaseDefinition<ZodType, unknown>>(
 	params: RunAuthenticatedActionParams<TDef>,
 ): Promise<ActionResult<UsecaseResult<TDef>>> {
 	try {

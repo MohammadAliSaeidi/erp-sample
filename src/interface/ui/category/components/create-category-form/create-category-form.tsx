@@ -5,23 +5,11 @@ import { ClientRedirectHandler } from "@/lib/api-client/handlers/client-redirect
 import { CreateCategoryInputDTO } from "@/src/application/category/dto/create-category-input.dto";
 import { createCategorySchema } from "@/src/application/category/schema/create-category.schema";
 import { Button } from "@/src/presentation/shared/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardFooter,
-} from "@/src/presentation/shared/components/ui/card";
-import {
-	Field,
-	FieldError,
-	FieldLabel,
-} from "@/src/presentation/shared/components/ui/field";
+import { Card, CardContent, CardFooter } from "@/src/presentation/shared/components/ui/card";
+import { Field, FieldError, FieldLabel } from "@/src/presentation/shared/components/ui/field";
 import { Input } from "@/src/presentation/shared/components/ui/input";
 import { Textarea } from "@/src/presentation/shared/components/ui/textarea";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/src/presentation/shared/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/src/presentation/shared/components/ui/tooltip";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InfoIcon } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
@@ -37,19 +25,14 @@ function CreateCategoryForm() {
 		},
 	});
 
-	const {
-		mutate: mutateCreateCategory,
-		isPending: isMutateCreateCategoryPending,
-	} = useCreateCategoryMutation(
+	const { mutate: mutateCreateCategory, isPending: isMutateCreateCategoryPending } = useCreateCategoryMutation(
 		createApiClient({ redirectHandler: new ClientRedirectHandler() }),
 	);
 
 	const handleCreateCategory = (formData: CreateCategoryInputDTO) => {
 		mutateCreateCategory(formData, {
 			onSuccess: () => {
-				toast.success(
-					`Category "${formData.name}" has been created successfully`,
-				);
+				toast.success(`Category "${formData.name}" has been created successfully`);
 				form.reset();
 			},
 		});
@@ -79,11 +62,7 @@ function CreateCategoryForm() {
 									placeholder="Must Be Unique. Ex: Phones, Cars, ELectronics, etc."
 									autoComplete="off"
 								/>
-								{fieldState.invalid && (
-									<FieldError
-										errors={[fieldState.error]}
-									/>
-								)}
+								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 							</Field>
 						)}
 					/>
@@ -98,22 +77,14 @@ function CreateCategoryForm() {
 									id="create-category-field--description"
 									aria-invalid={fieldState.invalid}
 								/>
-								{fieldState.invalid && (
-									<FieldError
-										errors={[fieldState.error]}
-									/>
-								)}
+								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 							</Field>
 						)}
 					/>
 				</form>
 			</CardContent>
 			<CardFooter>
-				<Button
-					type="submit"
-					form="store-create-category-form"
-					loading={isMutateCreateCategoryPending}
-				>
+				<Button type="submit" form="store-create-category-form" loading={isMutateCreateCategoryPending}>
 					Create Category
 				</Button>
 			</CardFooter>

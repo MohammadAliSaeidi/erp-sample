@@ -10,17 +10,15 @@ import {
 import { ZodType } from "zod";
 import { UsecaseDefinition, UsecaseInput, UsecaseResult } from "./use-case";
 
-export interface RunUseCaseParams<
-	TDef extends UsecaseDefinition<ZodType, unknown>,
-> {
+export interface RunUseCaseParams<TDef extends UsecaseDefinition<ZodType, unknown>> {
 	useCase: TDef;
 	input: unknown;
 	authContext?: AuthContext | null;
 }
 
-export async function runUsecase<
-	TDef extends UsecaseDefinition<ZodType, unknown>,
->(params: RunUseCaseParams<TDef>): Promise<UsecaseResult<TDef>> {
+export async function runUsecase<TDef extends UsecaseDefinition<ZodType, unknown>>(
+	params: RunUseCaseParams<TDef>,
+): Promise<UsecaseResult<TDef>> {
 	try {
 		const { useCase, input, authContext } = params;
 		const parsed = useCase.inputSchema.safeParse(input);
@@ -29,24 +27,15 @@ export async function runUsecase<
 
 		if (useCase.auth === "required") {
 			if (!authContext) {
-				throw new UseCaseUnauthorizedError(
-					`Use Case ${useCase.key} requires authentication`,
-				);
+				throw new UseCaseUnauthorizedError(`Use Case ${useCase.key} requires authentication`);
 			}
 
-			const userPermissions = (authContext.permissions ??
-				[]) as Permission[];
+			const userPermissions = (authContext.permissions ?? []) as Permission[];
 			const hasRequiredPermissions =
-				authContext.grantsAll ||
-				hasPermissions(
-					userPermissions,
-					useCase.requiredPermissions,
-				);
+				authContext.grantsAll || hasPermissions(userPermissions, useCase.requiredPermissions);
 
 			if (!hasRequiredPermissions) {
-				throw new UseCaseForbiddenError(
-					`Use Case ${useCase.key} requires additional permissions`,
-				);
+				throw new UseCaseForbiddenError(`Use Case ${useCase.key} requires additional permissions`);
 			}
 
 			return useCase.execute({

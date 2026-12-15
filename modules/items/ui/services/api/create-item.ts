@@ -5,7 +5,5 @@ export interface CreateItemBody {
 	categoryId: string;
 }
 
-export const createItem = async (
-	apiClient: ApiClient,
-	body: CreateItemBody,
-) => await apiClient.post<CreateItemBody>("/api/v1/inventory/item", body);
+export const createItem = async (apiClient: ApiClient, body: CreateItemBody) =>
+	await apiClient.post<CreateItemBody>("/api/v1/inventory/item", body);

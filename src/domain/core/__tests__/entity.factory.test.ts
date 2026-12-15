@@ -1,10 +1,5 @@
 import { brand } from "@/lib/brand";
-import {
-	createEntityFactory,
-	Entity,
-	EntityId,
-	ValidationError,
-} from "@/src/domain/core/entity";
+import { createEntityFactory, Entity, EntityId, ValidationError } from "@/src/domain/core/entity";
 import { DomainRequiredFieldError } from "@/src/domain/core/errors/validation.error";
 
 type TestData = Readonly<{
@@ -40,15 +35,11 @@ describe("createEntityFactory", () => {
 	});
 
 	it("aggregates validation issues into ValidationError", () => {
-		expect(() => testFactory.create({ name: "   " })).toThrow(
-			ValidationError,
-		);
+		expect(() => testFactory.create({ name: "   " })).toThrow(ValidationError);
 	});
 
 	it("rehydrates from persistence without re-validating by default", () => {
-		const id = brand<string, "TestEntityId">(
-			"persisted-id",
-		) as EntityId<TestTag>;
+		const id = brand<string, "TestEntityId">("persisted-id") as EntityId<TestTag>;
 
 		const entity = testFactory.fromPersistence({ id, name: "" });
 

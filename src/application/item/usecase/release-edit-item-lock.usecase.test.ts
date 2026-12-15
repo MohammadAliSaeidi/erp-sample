@@ -29,31 +29,18 @@ describe("release edit item lock", () => {
 		lockService.release.mockResolvedValue({ ok: true });
 
 		const result = await runner.runWithInput(
-			buildReleaseLockRequest(
-				RELEASE_LOCK_INPUT,
-				LOCK_BASE_CONTEXT,
-				deps,
-				[PERMISSIONS.ITEMS.UPDATE],
-			),
+			buildReleaseLockRequest(RELEASE_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 		);
 
 		expect(result).toEqual({ ok: true });
-		expect(lockService.release).toHaveBeenCalledWith(
-			buildItemLockKey("store-1", "item-1"),
-			LOCK_TOKEN,
-		);
+		expect(lockService.release).toHaveBeenCalledWith(buildItemLockKey("store-1", "item-1"), LOCK_TOKEN);
 	});
 
 	it("publishes item.unlocked when release succeeds", async () => {
 		lockService.release.mockResolvedValue({ ok: true });
 
 		await runner.runWithInput(
-			buildReleaseLockRequest(
-				RELEASE_LOCK_INPUT,
-				LOCK_BASE_CONTEXT,
-				deps,
-				[PERMISSIONS.ITEMS.UPDATE],
-			),
+			buildReleaseLockRequest(RELEASE_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 		);
 
 		expect(eventPublisher.publish).toHaveBeenCalledWith(
@@ -72,12 +59,7 @@ describe("release edit item lock", () => {
 		lockService.release.mockResolvedValue({ ok: false });
 
 		const result = await runner.runWithInput(
-			buildReleaseLockRequest(
-				RELEASE_LOCK_INPUT,
-				LOCK_BASE_CONTEXT,
-				deps,
-				[PERMISSIONS.ITEMS.UPDATE],
-			),
+			buildReleaseLockRequest(RELEASE_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 		);
 
 		expect(result).toEqual({ ok: false });

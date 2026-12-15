@@ -27,12 +27,7 @@ describe("refresh item lock", () => {
 		lockService.refresh.mockResolvedValue(true);
 
 		const result = await runner.runWithInput(
-			buildRefreshLockRequest(
-				REFRESH_LOCK_INPUT,
-				LOCK_BASE_CONTEXT,
-				deps,
-				[PERMISSIONS.ITEMS.UPDATE],
-			),
+			buildRefreshLockRequest(REFRESH_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 		);
 
 		expect(result).toEqual({ ok: true });
@@ -47,12 +42,7 @@ describe("refresh item lock", () => {
 		lockService.refresh.mockResolvedValue(false);
 
 		const result = await runner.runWithInput(
-			buildRefreshLockRequest(
-				REFRESH_LOCK_INPUT,
-				LOCK_BASE_CONTEXT,
-				deps,
-				[PERMISSIONS.ITEMS.UPDATE],
-			),
+			buildRefreshLockRequest(REFRESH_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 		);
 
 		expect(result).toEqual({ ok: false });

@@ -5,11 +5,7 @@ import { ClientRedirectHandler } from "@/lib/api-client/handlers/client-redirect
 import { EditCategoryInputDTO } from "@/src/application/category/dto/edit-category-input.dto";
 import { editCategorySchema } from "@/src/application/category/schema/edit-category.schema";
 import { Button } from "@/src/presentation/shared/components/ui/button";
-import {
-	Field,
-	FieldError,
-	FieldLabel,
-} from "@/src/presentation/shared/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/src/presentation/shared/components/ui/field";
 import { Input } from "@/src/presentation/shared/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
@@ -29,10 +25,7 @@ function EditCategoryForm(props: EditCategoryFormProps) {
 	});
 
 	const { data: category } = useGetCategoryByIdQuery(categoryId, apiClient);
-	const {
-		mutate: mutateEditCategory,
-		isPending: isMutateEditCategoryPending,
-	} = useEditCategoryMutation(apiClient);
+	const { mutate: mutateEditCategory, isPending: isMutateEditCategoryPending } = useEditCategoryMutation(apiClient);
 
 	const form = useForm<EditCategoryInputDTO>({
 		resolver: zodResolver(editCategorySchema),
@@ -49,10 +42,7 @@ function EditCategoryForm(props: EditCategoryFormProps) {
 
 	const handleEditCategory = (formData: EditCategoryInputDTO) => {
 		mutateEditCategory(formData, {
-			onSuccess: () =>
-				toast.success(
-					`Category "${formData.name}" has been updated successfully`,
-				),
+			onSuccess: () => toast.success(`Category "${formData.name}" has been updated successfully`),
 		});
 	};
 
@@ -71,9 +61,7 @@ function EditCategoryForm(props: EditCategoryFormProps) {
 							placeholder="Ex: Phones, Cars, Electronics, etc."
 							autoComplete="off"
 						/>
-						{fieldState.invalid && (
-							<FieldError errors={[fieldState.error]} />
-						)}
+						{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 					</Field>
 				)}
 			/>

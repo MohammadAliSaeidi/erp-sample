@@ -14,11 +14,7 @@ const getItemsHandler = async (request: NextRequest) => {
 	try {
 		const runner = buildUsecaseRunner();
 		const items = await runner.runWithInput(
-			buildGetItemsListRequest(
-				{},
-				buildStoreRequestContext(authContext),
-				itemDeps.list,
-			),
+			buildGetItemsListRequest({}, buildStoreRequestContext(authContext), itemDeps.list),
 		);
 
 		return NextResponse.json(items);

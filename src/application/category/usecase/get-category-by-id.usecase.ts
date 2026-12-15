@@ -8,31 +8,31 @@ import { StoreId } from "@/src/domain/store/store-id";
 import type { CategoryOutputDTO } from "./list-categories.usecase";
 
 export type GetCategoryByIdInputDTO = {
-  categoryId: string;
+	categoryId: string;
 };
 
 export type GetCategoryByIdUsecaseDeps = {
-  categoryRepository: Pick<CategoryRepositoryPort, "getById">;
+	categoryRepository: Pick<CategoryRepositoryPort, "getById">;
 };
 
 export const getCategoryByIdUsecase = defineUsecase<
-  GetCategoryByIdInputDTO,
-  CategoryOutputDTO,
-  StoreAuthContext,
-  GetCategoryByIdUsecaseDeps
+	GetCategoryByIdInputDTO,
+	CategoryOutputDTO,
+	StoreAuthContext,
+	GetCategoryByIdUsecaseDeps
 >(async (input, context, deps) => {
-  const category = await deps.categoryRepository.getById(
-    brand<string, "CategoryId">(input.categoryId) as Category.Id,
-    brand<string, "StoreId">(context.storeId) as StoreId,
-  );
+	const category = await deps.categoryRepository.getById(
+		brand<string, "CategoryId">(input.categoryId) as Category.Id,
+		brand<string, "StoreId">(context.storeId) as StoreId,
+	);
 
-  if (!category) {
-    throw new NotFoundError(`Category ${input.categoryId} was not found`);
-  }
+	if (!category) {
+		throw new NotFoundError(`Category ${input.categoryId} was not found`);
+	}
 
-  return {
-    id: category.id,
-    name: category.name,
-    description: category.description,
-  };
+	return {
+		id: category.id,
+		name: category.name,
+		description: category.description,
+	};
 });

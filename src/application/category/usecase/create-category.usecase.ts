@@ -7,35 +7,35 @@ import { StoreId } from "@/src/domain/store/store-id";
 import type { CategoryOutputDTO } from "./list-categories.usecase";
 
 export type CreateCategoryInputDTO = {
-  name: string;
-  description?: string;
+	name: string;
+	description?: string;
 };
 
 export type CreateCategoryOutputDTO = CategoryOutputDTO;
 
 export type CreateCategoryUsecaseDeps = {
-  categoryRepository: Pick<CategoryRepositoryPort, "create">;
+	categoryRepository: Pick<CategoryRepositoryPort, "create">;
 };
 
 export const createCategoryUsecase = defineUsecase<
-  CreateCategoryInputDTO,
-  CreateCategoryOutputDTO,
-  StoreAuthContext,
-  CreateCategoryUsecaseDeps
+	CreateCategoryInputDTO,
+	CreateCategoryOutputDTO,
+	StoreAuthContext,
+	CreateCategoryUsecaseDeps
 >(async (input, context, deps) => {
-  const category = Category.create({
-    name: input.name,
-    description: input.description ?? null,
-  });
+	const category = Category.create({
+		name: input.name,
+		description: input.description ?? null,
+	});
 
-  const created = await deps.categoryRepository.create(
-    category,
-    brand<string, "StoreId">(context.storeId) as StoreId,
-  );
+	const created = await deps.categoryRepository.create(
+		category,
+		brand<string, "StoreId">(context.storeId) as StoreId,
+	);
 
-  return {
-    id: created.id,
-    name: created.name,
-    description: created.description,
-  };
+	return {
+		id: created.id,
+		name: created.name,
+		description: created.description,
+	};
 });

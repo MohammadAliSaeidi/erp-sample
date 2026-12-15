@@ -3,10 +3,7 @@
 import { requireSsrAuth } from "@/modules/auth";
 import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
 import { buildReleaseEditItemLockRequest } from "@/src/application/item/composition/item-lock-requests";
-import {
-	ItemLockReleaseResultDTO,
-	ReleaseItemLockInputDTO,
-} from "@/src/application/item/dto/item-lock.dto";
+import { ItemLockReleaseResultDTO, ReleaseItemLockInputDTO } from "@/src/application/item/dto/item-lock.dto";
 import {
 	ActionResult,
 	actionSuccess,

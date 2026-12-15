@@ -11,9 +11,7 @@ describe("hasPermissions", () => {
 	});
 
 	it("returns true when user has all required permissions", () => {
-		expect(hasPermissions([read, create, del], [read, create])).toBe(
-			true,
-		);
+		expect(hasPermissions([read, create, del], [read, create])).toBe(true);
 	});
 
 	it("returns false when user is missing one of the required permissions", () => {

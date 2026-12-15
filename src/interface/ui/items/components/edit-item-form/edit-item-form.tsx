@@ -4,16 +4,8 @@ import { createApiClient } from "@/lib/api-client";
 import { ClientRedirectHandler } from "@/lib/api-client/handlers/client-redirect-handler";
 import { editItemSchema } from "@/src/application/item/schema/edit.item.schema";
 import { Button } from "@/src/presentation/shared/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardFooter,
-} from "@/src/presentation/shared/components/ui/card";
-import {
-	Field,
-	FieldError,
-	FieldLabel,
-} from "@/src/presentation/shared/components/ui/field";
+import { Card, CardContent, CardFooter } from "@/src/presentation/shared/components/ui/card";
+import { Field, FieldError, FieldLabel } from "@/src/presentation/shared/components/ui/field";
 import { Input } from "@/src/presentation/shared/components/ui/input";
 import { Textarea } from "@/src/presentation/shared/components/ui/textarea";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -51,15 +43,12 @@ export default function EditItemForm({ itemId }: EditItemFormProps) {
 			: undefined,
 	});
 
-	const { mutate: mutateEditItem, isPending } =
-		useEditItemMutation(apiClient);
+	const { mutate: mutateEditItem, isPending } = useEditItemMutation(apiClient);
 
 	const handleEditItem = (formData: z.input<typeof editItemSchema>) => {
 		mutateEditItem(formData, {
 			onSuccess: (updated) => {
-				toast.success(
-					`Item "${updated.name}" has been updated successfully`,
-				);
+				toast.success(`Item "${updated.name}" has been updated successfully`);
 			},
 			onError: (error) => {
 				toast.error(error.message);
@@ -68,11 +57,7 @@ export default function EditItemForm({ itemId }: EditItemFormProps) {
 	};
 
 	if (isLoading || !item) {
-		return (
-			<div className="text-sm text-muted-foreground">
-				Loading item...
-			</div>
-		);
+		return <div className="text-sm text-muted-foreground">Loading item...</div>;
 	}
 
 	return (
@@ -94,18 +79,10 @@ export default function EditItemForm({ itemId }: EditItemFormProps) {
 									<Input
 										{...field}
 										disabled={!canEdit}
-										aria-invalid={
-											fieldState.invalid
-										}
+										aria-invalid={fieldState.invalid}
 										autoComplete="off"
 									/>
-									{fieldState.invalid && (
-										<FieldError
-											errors={[
-												fieldState.error,
-											]}
-										/>
-									)}
+									{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 								</Field>
 							)}
 						/>
@@ -118,18 +95,10 @@ export default function EditItemForm({ itemId }: EditItemFormProps) {
 									<Input
 										{...field}
 										disabled={!canEdit}
-										aria-invalid={
-											fieldState.invalid
-										}
+										aria-invalid={fieldState.invalid}
 										autoComplete="off"
 									/>
-									{fieldState.invalid && (
-										<FieldError
-											errors={[
-												fieldState.error,
-											]}
-										/>
-									)}
+									{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 								</Field>
 							)}
 						/>
@@ -138,23 +107,9 @@ export default function EditItemForm({ itemId }: EditItemFormProps) {
 							control={form.control}
 							render={({ field, fieldState }) => (
 								<Field>
-									<FieldLabel>
-										Description
-									</FieldLabel>
-									<Textarea
-										{...field}
-										disabled={!canEdit}
-										aria-invalid={
-											fieldState.invalid
-										}
-									/>
-									{fieldState.invalid && (
-										<FieldError
-											errors={[
-												fieldState.error,
-											]}
-										/>
-									)}
+									<FieldLabel>Description</FieldLabel>
+									<Textarea {...field} disabled={!canEdit} aria-invalid={fieldState.invalid} />
+									{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 								</Field>
 							)}
 						/>
@@ -167,38 +122,19 @@ export default function EditItemForm({ itemId }: EditItemFormProps) {
 									<Input
 										{...field}
 										disabled={!canEdit}
-										aria-invalid={
-											fieldState.invalid
-										}
-										onChange={(e) =>
-											field.onChange(
-												Number(
-													e.target.value,
-												),
-											)
-										}
+										aria-invalid={fieldState.invalid}
+										onChange={(e) => field.onChange(Number(e.target.value))}
 										type="number"
 										autoComplete="off"
 									/>
-									{fieldState.invalid && (
-										<FieldError
-											errors={[
-												fieldState.error,
-											]}
-										/>
-									)}
+									{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 								</Field>
 							)}
 						/>
 					</form>
 				</CardContent>
 				<CardFooter>
-					<Button
-						type="submit"
-						form="store-edit-item-form"
-						loading={isPending}
-						disabled={!canEdit}
-					>
+					<Button type="submit" form="store-edit-item-form" loading={isPending} disabled={!canEdit}>
 						Save Item
 					</Button>
 				</CardFooter>

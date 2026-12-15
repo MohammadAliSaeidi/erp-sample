@@ -1,8 +1,5 @@
 import { brand, Brand } from "@/lib/brand";
-import {
-	DomainValidationCause,
-	DomainValidationError,
-} from "./errors/validation.error";
+import { DomainValidationCause, DomainValidationError } from "./errors/validation.error";
 
 declare const EntitySealSymbol: unique symbol;
 
@@ -23,26 +20,16 @@ export type Entity<Props extends object, Tag extends string> = SealedEntity<
 
 export type EntityValidationIssues = readonly DomainValidationCause[];
 
-export type EntityFactory<
-	Props extends object,
-	TEntity extends Entity<Props, Tag>,
-	Tag extends string,
-> = {
+export type EntityFactory<Props extends object, TEntity extends Entity<Props, Tag>, Tag extends string> = {
 	readonly tag: Tag;
 	create: (props: Props) => TEntity;
-	fromPersistence: (
-		persisted: { readonly id: EntityId<Tag> } & Props,
-	) => TEntity;
+	fromPersistence: (persisted: { readonly id: EntityId<Tag> } & Props) => TEntity;
 	validate: (props: Props) => EntityValidationIssues;
 	isValid: (props: Props) => boolean;
 	seal: (entity: { readonly id: EntityId<Tag> } & Props) => TEntity;
 };
 
-export type CreateEntityFactoryConfig<
-	Props extends object,
-	TEntity extends Entity<Props, Tag>,
-	Tag extends string,
-> = {
+export type CreateEntityFactoryConfig<Props extends object, TEntity extends Entity<Props, Tag>, Tag extends string> = {
 	readonly tag: Tag;
 
 	/**
@@ -59,10 +46,7 @@ export type CreateEntityFactoryConfig<
 	 * This is the correct place for normalization such as trimming strings,
 	 * lowercasing emails, deriving fields, or setting defaults.
 	 */
-	readonly build: (
-		id: EntityId<Tag>,
-		props: Props,
-	) => { readonly id: EntityId<Tag> } & Props;
+	readonly build: (id: EntityId<Tag>, props: Props) => { readonly id: EntityId<Tag> } & Props;
 
 	/**
 	 * Optional ID generator.
@@ -92,9 +76,8 @@ const defaultGenerateId = (): string => crypto.randomUUID();
  * The brand is compile-time only; it does not add runtime properties. Freezing
  * prevents accidental mutation during runtime.
  */
-export const sealEntity = <T extends object, Tag extends string>(
-	value: T,
-): SealedEntity<T, Tag> => Object.freeze(value) as SealedEntity<T, Tag>;
+export const sealEntity = <T extends object, Tag extends string>(value: T): SealedEntity<T, Tag> =>
+	Object.freeze(value) as SealedEntity<T, Tag>;
 
 const assertValid = (issues: EntityValidationIssues): void => {
 	if (issues.length > 0) {
@@ -109,20 +92,10 @@ const assertValid = (issues: EntityValidationIssues): void => {
  * accidental creation of plain objects that merely look like valid domain
  * entities.
  */
-export const createEntityFactory = <
-	Props extends object,
-	TEntity extends Entity<Props, Tag>,
-	Tag extends string,
->(
+export const createEntityFactory = <Props extends object, TEntity extends Entity<Props, Tag>, Tag extends string>(
 	config: CreateEntityFactoryConfig<Props, TEntity, Tag>,
 ): EntityFactory<Props, TEntity, Tag> => {
-	const {
-		tag,
-		validate,
-		build,
-		generateId = defaultGenerateId,
-		validateOnHydrate = false,
-	} = config;
+	const { tag, validate, build, generateId = defaultGenerateId, validateOnHydrate = false } = config;
 
 	const seal = (entity: { readonly id: EntityId<Tag> } & Props): TEntity =>
 		sealEntity<typeof entity, Tag>(entity) as TEntity;
@@ -135,9 +108,7 @@ export const createEntityFactory = <
 		create: (props) => {
 			assertValid(validate(props));
 
-			const id = brand<string, `${Tag}Id`>(
-				generateId(),
-			) as EntityId<Tag>;
+			const id = brand<string, `${Tag}Id`>(generateId()) as EntityId<Tag>;
 			const entity = build(id, props);
 
 			return seal(entity);
@@ -157,10 +128,7 @@ export const createEntityFactory = <
 	};
 };
 
-export type Aggregate<Props extends object, Tag extends string> = Entity<
-	Props,
-	Tag
->;
+export type Aggregate<Props extends object, Tag extends string> = Entity<Props, Tag>;
 
 export type AggregateId<Tag extends string> = EntityId<Tag>;
 

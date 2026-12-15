@@ -18,13 +18,7 @@ const columns: ColDef<CategoryDTO>[] = [
 		width: 57,
 		cellRenderer: (params: ICellRendererParams<CategoryDTO>) => (
 			<Button size="icon-xs" variant={"ghost"} disabled={!params.data}>
-				<Link
-					href={
-						params.data
-							? `categories/${params.data?.id}`
-							: "#"
-					}
-				>
+				<Link href={params.data ? `categories/${params.data?.id}` : "#"}>
 					<EyeIcon />
 				</Link>
 			</Button>
@@ -47,14 +41,7 @@ function CategoriesList() {
 
 	const categories = data ?? [];
 
-	return (
-		<AgGridReact
-			loading={isFetching}
-			columnDefs={columns}
-			rowData={categories}
-			domLayout="normal"
-		/>
-	);
+	return <AgGridReact loading={isFetching} columnDefs={columns} rowData={categories} domLayout="normal" />;
 }
 
 export default CategoriesList;

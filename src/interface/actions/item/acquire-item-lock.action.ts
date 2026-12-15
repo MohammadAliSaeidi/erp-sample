@@ -16,17 +16,12 @@ export type AcquireItemLockInput = {
 	ttlMs: number;
 };
 
-export async function acquireItemLockAction(
-	rawInput: AcquireItemLockInput,
-): Promise<ActionResult<LockResult>> {
+export async function acquireItemLockAction(rawInput: AcquireItemLockInput): Promise<ActionResult<LockResult>> {
 	try {
 		const authContext = await requireSsrAuth();
 		const runner = buildUsecaseRunner();
 		const result = await runner.runWithInput(
-			buildAcquireEditItemLockRequest(
-				rawInput,
-				buildStoreRequestContext(authContext),
-			),
+			buildAcquireEditItemLockRequest(rawInput, buildStoreRequestContext(authContext)),
 		);
 
 		return actionSuccess(result);

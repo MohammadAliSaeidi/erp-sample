@@ -17,16 +17,12 @@ export const useSidebarData = (): NavMainItem[] => {
 			items: [
 				{
 					title: "Items",
-					url: storeSlug
-						? URLS.STORE.ADMIN.INVENTORY.ITEMS.LIST(storeSlug)
-						: "#",
+					url: storeSlug ? URLS.STORE.ADMIN.INVENTORY.ITEMS.LIST(storeSlug) : "#",
 					icon: <BoxIcon />,
 				},
 				{
 					title: "Categories",
-					url: storeSlug
-						? URLS.STORE.ADMIN.INVENTORY.CATEGORIES.LIST(storeSlug)
-						: "#",
+					url: storeSlug ? URLS.STORE.ADMIN.INVENTORY.CATEGORIES.LIST(storeSlug) : "#",
 					icon: <BoxesIcon />,
 				},
 			],

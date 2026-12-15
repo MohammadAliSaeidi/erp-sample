@@ -3,14 +3,8 @@ import { ClientRedirectHandler } from "@/lib/api-client/handlers/client-redirect
 import { EditCategoryInputDTO as EditCategoryForm } from "@/src/application/category/dto/edit-category-input.dto";
 import { editCategorySchema } from "@/src/application/category/schema/edit-category.schema";
 import EditableInput from "@/src/presentation/shared/components/editable-input";
-import {
-	Card,
-	CardContent,
-} from "@/src/presentation/shared/components/ui/card";
-import {
-	Field,
-	FieldError,
-} from "@/src/presentation/shared/components/ui/field";
+import { Card, CardContent } from "@/src/presentation/shared/components/ui/card";
+import { Field, FieldError } from "@/src/presentation/shared/components/ui/field";
 import { Input } from "@/src/presentation/shared/components/ui/input";
 import { Label } from "@/src/presentation/shared/components/ui/label";
 import { Separator } from "@/src/presentation/shared/components/ui/separator";
@@ -61,22 +55,12 @@ export default function CategoryOverview(props: CategoryOverviewProps) {
 		<Card>
 			<CardContent>
 				{/* Name section with proper heading hierarchy */}
-				<section
-					aria-labelledby="category-name-heading"
-					className="flex flex-col gap-4"
-				>
+				<section aria-labelledby="category-name-heading" className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
-						<h2
-							id="category-name-heading"
-							className="sr-only"
-						>
+						<h2 id="category-name-heading" className="sr-only">
 							Category Name
 						</h2>
-						<Label
-							aria-label="Name"
-							className="text-sm text-muted-foreground"
-							htmlFor="category-name"
-						>
+						<Label aria-label="Name" className="text-sm text-muted-foreground" htmlFor="category-name">
 							Name
 						</Label>
 
@@ -84,47 +68,27 @@ export default function CategoryOverview(props: CategoryOverviewProps) {
 							editLayout="horizontal"
 							viewLayout="horizontal"
 							onSave={() => {
-								toast.error(
-									"Save Name Has Not Been Implemented",
-								);
+								toast.error("Save Name Has Not Been Implemented");
 							}}
 							renderEditInput={() => (
 								<Controller
 									name="name"
 									control={form.control}
-									render={({
-										field,
-										fieldState,
-									}) => (
-										<Field
-											data-invalid={
-												fieldState.invalid
-											}
-										>
+									render={({ field, fieldState }) => (
+										<Field data-invalid={fieldState.invalid}>
 											<Input
 												{...field}
 												id="category-name"
 												type="text"
 												aria-label="Edit category name"
 												aria-describedby={
-													fieldState.invalid
-														? "category-name-error"
-														: undefined
+													fieldState.invalid ? "category-name-error" : undefined
 												}
-												aria-invalid={
-													fieldState.invalid
-												}
+												aria-invalid={fieldState.invalid}
 											/>
 											{fieldState.invalid && (
-												<div
-													id="category-name-error"
-													role="alert"
-												>
-													<FieldError
-														errors={[
-															fieldState.error,
-														]}
-													/>
+												<div id="category-name-error" role="alert">
+													<FieldError errors={[fieldState.error]} />
 												</div>
 											)}
 										</Field>
@@ -133,9 +97,7 @@ export default function CategoryOverview(props: CategoryOverviewProps) {
 							)}
 							renderViewInput={() => (
 								<div aria-label="Current category name">
-									<TypographyH3>
-										{category.name}
-									</TypographyH3>
+									<TypographyH3>{category.name}</TypographyH3>
 								</div>
 							)}
 						/>
@@ -157,47 +119,27 @@ export default function CategoryOverview(props: CategoryOverviewProps) {
 							viewLayout="horizontal"
 							className="w-full"
 							onSave={() => {
-								toast.error(
-									"Save Description Has Not Been Implemented",
-								);
+								toast.error("Save Description Has Not Been Implemented");
 							}}
 							renderEditInput={() => (
 								<Controller
 									name="description"
 									control={form.control}
-									render={({
-										field,
-										fieldState,
-									}) => (
-										<Field
-											data-invalid={
-												fieldState.invalid
-											}
-										>
+									render={({ field, fieldState }) => (
+										<Field data-invalid={fieldState.invalid}>
 											<Textarea
 												{...field}
 												id="category-description"
 												className="resize-y min-h-16 max-h-40 min-w-100"
 												aria-label="Edit category description"
 												aria-describedby={
-													fieldState.invalid
-														? "category-description-error"
-														: undefined
+													fieldState.invalid ? "category-description-error" : undefined
 												}
-												aria-invalid={
-													fieldState.invalid
-												}
+												aria-invalid={fieldState.invalid}
 											/>
 											{fieldState.invalid && (
-												<div
-													id="category-description-error"
-													role="alert"
-												>
-													<FieldError
-														errors={[
-															fieldState.error,
-														]}
-													/>
+												<div id="category-description-error" role="alert">
+													<FieldError errors={[fieldState.error]} />
 												</div>
 											)}
 										</Field>
@@ -206,16 +148,8 @@ export default function CategoryOverview(props: CategoryOverviewProps) {
 							)}
 							renderViewInput={() => (
 								<div aria-label="Current category name">
-									{category.description && (
-										<TypographyP>
-											{category.description}
-										</TypographyP>
-									)}
-									{!category.description && (
-										<p className="text-sm text-gray-300">
-											No description
-										</p>
-									)}
+									{category.description && <TypographyP>{category.description}</TypographyP>}
+									{!category.description && <p className="text-sm text-gray-300">No description</p>}
 								</div>
 							)}
 						/>
@@ -224,9 +158,7 @@ export default function CategoryOverview(props: CategoryOverviewProps) {
 					{isFetching && (
 						<div aria-live="polite" aria-busy={isFetching}>
 							<Skeleton className="w-1/2" />
-							<span className="sr-only">
-								Loading category details...
-							</span>
+							<span className="sr-only">Loading category details...</span>
 						</div>
 					)}
 				</section>

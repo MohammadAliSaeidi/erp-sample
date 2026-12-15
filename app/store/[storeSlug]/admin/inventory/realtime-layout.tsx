@@ -4,15 +4,13 @@ import { SocketProvider } from "@/src/interface/ui/realtime/providers/socket-pro
 import { useParams } from "next/navigation";
 import { PropsWithChildren } from "react";
 
-export default function InventoryRealtimeLayout({
-  children,
-}: PropsWithChildren) {
-  const params = useParams<{ storeSlug: string }>();
-  const storeSlug = params.storeSlug;
+export default function InventoryRealtimeLayout({ children }: PropsWithChildren) {
+	const params = useParams<{ storeSlug: string }>();
+	const storeSlug = params.storeSlug;
 
-  if (!storeSlug) {
-    return children;
-  }
+	if (!storeSlug) {
+		return children;
+	}
 
-  return <SocketProvider storeSlug={storeSlug}>{children}</SocketProvider>;
+	return <SocketProvider storeSlug={storeSlug}>{children}</SocketProvider>;
 }

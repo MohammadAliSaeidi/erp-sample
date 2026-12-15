@@ -5,9 +5,7 @@ import { Specification } from "@/src/domain/specification/aggregates/specificati
 import { SpecificationValueType } from "@/src/domain/specification/specification-value-type.enum";
 import { StoreId } from "@/src/domain/store/store-id";
 
-const CATEGORY_ID = brand<string, CategoryId>(
-	"018f3c8a-0000-7000-8000-000000000020",
-);
+const CATEGORY_ID = brand<string, CategoryId>("018f3c8a-0000-7000-8000-000000000020");
 const STORE_ID = brand<string, StoreId>("018f3c8a-0000-7000-8000-000000000021");
 
 describe("Specification aggregate", () => {
@@ -25,9 +23,7 @@ describe("Specification aggregate", () => {
 
 		expect(specification.name).toBe("Color");
 		expect(specification.specificationValues).toHaveLength(2);
-		expect(specification.specificationValues[0]?.id).toBe(
-			brand<string, "SpecificationValueId">("value-id-1"),
-		);
+		expect(specification.specificationValues[0]?.id).toBe(brand<string, "SpecificationValueId">("value-id-1"));
 		expect(specification.isActive).toBe(true);
 		expect(Object.isFrozen(specification)).toBe(true);
 	});

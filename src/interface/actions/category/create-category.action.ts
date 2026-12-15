@@ -14,20 +14,13 @@ import {
 } from "@/src/interface/actions/map-usecase-error-to-action-result";
 import { buildStoreRequestContext } from "@/src/interface/http/build-store-request-context";
 
-export async function createCategoryAction(
-	input: CreateCategoryInputDTO,
-): Promise<ActionResult<CategoryDTO>> {
+export async function createCategoryAction(input: CreateCategoryInputDTO): Promise<ActionResult<CategoryDTO>> {
 	try {
 		const authContext = await requireSsrAuth();
 		const runner = buildUsecaseRunner();
-		const createdCategory: CreateCategoryOutputDTO =
-			await runner.runWithInput(
-				buildCreateCategoryRequest(
-					input,
-					buildStoreRequestContext(authContext),
-					createCategoryDeps,
-				),
-			);
+		const createdCategory: CreateCategoryOutputDTO = await runner.runWithInput(
+			buildCreateCategoryRequest(input, buildStoreRequestContext(authContext), createCategoryDeps),
+		);
 
 		return actionSuccess(createdCategory);
 	} catch (error) {

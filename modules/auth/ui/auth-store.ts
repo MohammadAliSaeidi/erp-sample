@@ -10,11 +10,7 @@ export type AuthState = {
 };
 
 export type AuthActions = {
-	setAuth: (
-		auth: Prettify<
-			Pick<AuthState, "adminId" | "storeId" | "permissions">
-		>,
-	) => void;
+	setAuth: (auth: Prettify<Pick<AuthState, "adminId" | "storeId" | "permissions">>) => void;
 	clearAuth: () => void;
 };
 
@@ -48,12 +44,12 @@ export const initialState: AuthState = {
  * // Set auth after login response
  * useAuthStore.getState().setAuth({ adminId, storeId, permissions })
  */
-export const useAuthStore: UseBoundStore<StoreApi<AuthState & AuthActions>> =
-	create<AuthState & AuthActions>((set) => ({
+export const useAuthStore: UseBoundStore<StoreApi<AuthState & AuthActions>> = create<AuthState & AuthActions>(
+	(set) => ({
 		...initialState,
 
-		setAuth: ({ adminId, storeId, permissions }) =>
-			set({ adminId, storeId, permissions, isAuthenticated: true }),
+		setAuth: ({ adminId, storeId, permissions }) => set({ adminId, storeId, permissions, isAuthenticated: true }),
 
 		clearAuth: () => set(initialState),
-	}));
+	}),
+);

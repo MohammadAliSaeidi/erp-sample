@@ -16,17 +16,12 @@ export type ReleaseItemLockInput = {
 	lockToken: string;
 };
 
-export async function releaseItemLockAction(
-	rawInput: ReleaseItemLockInput,
-): Promise<ActionResult<UnlockResult>> {
+export async function releaseItemLockAction(rawInput: ReleaseItemLockInput): Promise<ActionResult<UnlockResult>> {
 	try {
 		const authContext = await requireSsrAuth();
 		const runner = buildUsecaseRunner();
 		const result = await runner.runWithInput(
-			buildReleaseEditItemLockRequest(
-				rawInput,
-				buildStoreRequestContext(authContext),
-			),
+			buildReleaseEditItemLockRequest(rawInput, buildStoreRequestContext(authContext)),
 		);
 
 		return actionSuccess(result);

@@ -3,10 +3,7 @@ import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
 import { UseCaseForbiddenError } from "@/src/application/shared/errors/use-case-errors";
 import z from "zod";
 import { runUsecase } from "../application/run-use-case";
-import {
-	AuthenticatedUsecaseDefinition,
-	buildAuthenticatedUsecase,
-} from "../application/use-case";
+import { AuthenticatedUsecaseDefinition, buildAuthenticatedUsecase } from "../application/use-case";
 
 export const MOCK_AUTH_CONTEXT: AuthContext = {
 	adminId: brand("admin-1"),
@@ -26,10 +23,7 @@ describe("authenticatedUsecaseFactory", () => {
 		name: z.string(),
 	});
 
-	const baseDefinition: AuthenticatedUsecaseDefinition<
-		typeof schema,
-		unknown
-	> = {
+	const baseDefinition: AuthenticatedUsecaseDefinition<typeof schema, unknown> = {
 		key: "test.usecase",
 		auth: "required" as const,
 		requiredPermissions: ["admins:create"],

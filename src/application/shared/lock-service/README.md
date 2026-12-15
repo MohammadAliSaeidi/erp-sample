@@ -33,16 +33,16 @@ It is designed to prevent conflicting edits and to show edit presence in realtim
 
 ---
 
-##  High-Level Flow
+## High-Level Flow
 
 1. Admin opens edit page.
 2. Client joins rooms:
-   - `store:{storeId}`
-   - `store:{storeId}:item:{itemId}`
+    - `store:{storeId}`
+    - `store:{storeId}:item:{itemId}`
 3. Client requests lock.
 4. Backend attempts lock (Redis).
 5. Event published:
-   - `item.locked` / `item.lock.denied`
+    - `item.locked` / `item.lock.denied`
 6. WS server broadcasts to item room.
 7. Other clients update UI.
 
@@ -50,11 +50,11 @@ It is designed to prevent conflicting edits and to show edit presence in realtim
 
 ## Room Strategy (Required)
 
-| Scope | Room | Purpose |
-|------|------|---------|
-| Tenant | `store:{storeId}` | store-wide events |
+| Scope  | Room                            | Purpose            |
+| ------ | ------------------------------- | ------------------ |
+| Tenant | `store:{storeId}`               | store-wide events  |
 | Entity | `store:{storeId}:item:{itemId}` | item edit presence |
-| Admin | `admin:{adminId}` | direct user events |
+| Admin  | `admin:{adminId}`               | direct user events |
 
 ---
 
@@ -64,9 +64,9 @@ Lock keys must be centralized:
 
 ```ts
 export const LockKeys = {
-  item(storeId: string, itemId: string): LockKey {
-    return brand(`store:${storeId}:item:${itemId}`);
-  },
+	item(storeId: string, itemId: string): LockKey {
+		return brand(`store:${storeId}:item:${itemId}`);
+	},
 };
 ```
 
@@ -78,12 +78,12 @@ Lock value should include **token** + metadata:
 
 ```json
 {
-  "storeId": "store-1",
-  "itemId": "item-1",
-  "lockedBy": "admin-1",
-  "lockedByName": "Jack",
-  "token": "uuid",
-  "expiresAt": "2026-05-14T10:00:00Z"
+	"storeId": "store-1",
+	"itemId": "item-1",
+	"lockedBy": "admin-1",
+	"lockedByName": "Jack",
+	"token": "uuid",
+	"expiresAt": "2026-05-14T10:00:00Z"
 }
 ```
 
@@ -94,13 +94,13 @@ Token prevents stale unlocks.
 ## Lock Lifecycle
 
 1. **Acquire**
-   - `SET key value NX PX ttl`
+    - `SET key value NX PX ttl`
 2. **Refresh**
-   - compare token + extend TTL
+    - compare token + extend TTL
 3. **Release**
-   - Lua compare-and-delete
+    - Lua compare-and-delete
 4. **Expire**
-   - Redis TTL fallback
+    - Redis TTL fallback
 
 ---
 
@@ -137,6 +137,7 @@ You already built:
 - `buildRefreshLockUsecase`
 
 These are good foundations. They expect:
+
 - a lock key builder
 - a lock service
 - optionally an event publisher + event factory
@@ -211,12 +212,14 @@ Your current implementation has some unsafe or incomplete parts:
 ### Redis Lock Adapter
 
 **Problems**
+
 - lock value currently uses `lockedBy: token` (confusing)
 - `release` uses actorId instead of token
 - no atomic release script
 - `get()` returns `ok: true` even if lock not owned
 
 **Required Fixes**
+
 - lock value must include `token`
 - release must compare token
 - use Lua compare/delete to avoid races
@@ -227,11 +230,13 @@ Your current implementation has some unsafe or incomplete parts:
 ### WS Room Join Mismatch
 
 Client emits:
+
 ```ts
-socket.emit("store:join", storeId)
+socket.emit("store:join", storeId);
 ```
 
 Server listens for:
+
 ```ts
 socket.on("join-store", ...)
 ```
@@ -273,17 +278,20 @@ NEXT_PUBLIC_WS_URL=http://localhost:3001
 
 ## Minimal Run
 
-1) Start Redis
+1. Start Redis
+
 ```bash
 redis-server
 ```
 
-2) Run ws-server
+2. Run ws-server
+
 ```bash
 pnpm ws-server
 ```
 
-3) Run Next.js app
+3. Run Next.js app
+
 ```bash
 pnpm dev
 ```
@@ -293,6 +301,7 @@ pnpm dev
 ## Testing Plan
 
 ### Unit Tests
+
 - acquire success
 - acquire denied
 - release with correct token
@@ -301,6 +310,7 @@ pnpm dev
 - refresh with stale token
 
 ### Integration Tests
+
 - lock + event published
 - redis pub/sub → ws room broadcast
 - isolation: cross‑store must not receive events
@@ -318,7 +328,7 @@ socket.emit("join-item", { storeId, itemId });
 ```ts
 // server
 socket.on("join-item", ({ storeId, itemId }) => {
-  socket.join(`store:${storeId}:item:${itemId}`);
+	socket.join(`store:${storeId}:item:${itemId}`);
 });
 ```
 

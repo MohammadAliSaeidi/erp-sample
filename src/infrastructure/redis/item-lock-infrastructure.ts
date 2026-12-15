@@ -6,15 +6,13 @@ import { redisClient } from "@/src/infrastructure/redis/redis-client";
 import type { Redis } from "ioredis";
 
 export type ItemLockInfrastructure = {
-  lockService: LockServicePort;
-  eventPublisher: IEventPublisherPort;
+	lockService: LockServicePort;
+	eventPublisher: IEventPublisherPort;
 };
 
-export function createItemLockInfrastructure(
-  redis: Redis = redisClient,
-): ItemLockInfrastructure {
-  return {
-    lockService: buildRedisLockService(redis),
-    eventPublisher: buildRedisEventPublisher(redis),
-  };
+export function createItemLockInfrastructure(redis: Redis = redisClient): ItemLockInfrastructure {
+	return {
+		lockService: buildRedisLockService(redis),
+		eventPublisher: buildRedisEventPublisher(redis),
+	};
 }

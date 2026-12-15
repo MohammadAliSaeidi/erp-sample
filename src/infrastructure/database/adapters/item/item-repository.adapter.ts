@@ -8,62 +8,60 @@ import prisma from "@/lib/prisma";
 import { itemWithRelationsInclude } from "@/src/infrastructure/database/adapters/item/types";
 
 export interface IItemRepositoryAdapterBuilder {
-  (prismaDB: PrismaClient): ItemRepositoryPort;
+	(prismaDB: PrismaClient): ItemRepositoryPort;
 }
 
-export const buildItemRepositoryAdapter: IItemRepositoryAdapterBuilder = (
-  prismaDB: PrismaClient,
-) => {
-  return {
-    getList: async (storeId: StoreId): Promise<Item[]> => {
-      const items = await prismaDB.item.findMany({
-        where: { storeId: String(storeId) },
-        include: itemWithRelationsInclude,
-      });
+export const buildItemRepositoryAdapter: IItemRepositoryAdapterBuilder = (prismaDB: PrismaClient) => {
+	return {
+		getList: async (storeId: StoreId): Promise<Item[]> => {
+			const items = await prismaDB.item.findMany({
+				where: { storeId: String(storeId) },
+				include: itemWithRelationsInclude,
+			});
 
-      return items.map((item): Item => itemPrismaToDomainMapper.map(item));
-    },
+			return items.map((item): Item => itemPrismaToDomainMapper.map(item));
+		},
 
-    getById: async (itemId: ItemId, storeId: StoreId): Promise<Item | null> => {
-      const item = await prismaDB.item.findUnique({
-        where: { id: String(itemId), storeId: String(storeId) },
-        include: itemWithRelationsInclude,
-      });
+		getById: async (itemId: ItemId, storeId: StoreId): Promise<Item | null> => {
+			const item = await prismaDB.item.findUnique({
+				where: { id: String(itemId), storeId: String(storeId) },
+				include: itemWithRelationsInclude,
+			});
 
-      if (!item) return null;
+			if (!item) return null;
 
-      const domainItem = itemPrismaToDomainMapper.map(item);
+			const domainItem = itemPrismaToDomainMapper.map(item);
 
-      return domainItem;
-    },
+			return domainItem;
+		},
 
-    create: async (item: Item, storeId: StoreId): Promise<Item> => {
-      const createdItem = await prismaDB.item.create({
-        data: { ...item, storeId: String(storeId) },
-        include: itemWithRelationsInclude,
-      });
+		create: async (item: Item, storeId: StoreId): Promise<Item> => {
+			const createdItem = await prismaDB.item.create({
+				data: { ...item, storeId: String(storeId) },
+				include: itemWithRelationsInclude,
+			});
 
-      return itemPrismaToDomainMapper.map(createdItem);
-    },
+			return itemPrismaToDomainMapper.map(createdItem);
+		},
 
-    update: async (item: Item, storeId: StoreId) => {
-      const existingItem = await prismaDB.item.findUnique({
-        where: { id: String(item.id), storeId: String(storeId) },
-      });
+		update: async (item: Item, storeId: StoreId) => {
+			const existingItem = await prismaDB.item.findUnique({
+				where: { id: String(item.id), storeId: String(storeId) },
+			});
 
-      if (!existingItem) {
-        throw new Error("Item not found for store");
-      }
+			if (!existingItem) {
+				throw new Error("Item not found for store");
+			}
 
-      const updatedItem = await prismaDB.item.update({
-        where: { id: String(item.id), storeId: String(storeId) },
-        data: { ...item, storeId: String(storeId) },
-        include: itemWithRelationsInclude,
-      });
+			const updatedItem = await prismaDB.item.update({
+				where: { id: String(item.id), storeId: String(storeId) },
+				data: { ...item, storeId: String(storeId) },
+				include: itemWithRelationsInclude,
+			});
 
-      return itemPrismaToDomainMapper.map(updatedItem);
-    },
-  };
+			return itemPrismaToDomainMapper.map(updatedItem);
+		},
+	};
 };
 
 export const itemRepositoryAdapter = buildItemRepositoryAdapter(prisma);

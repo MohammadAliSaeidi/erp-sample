@@ -9,34 +9,28 @@ import { editItemSchema } from "../schema/edit.item.schema";
 import { getItemByIdSchema } from "../schema/get-item-by-id.schema";
 import { itemListQueryInputSchema } from "../schema/item-list-query.schema";
 
-export const validateCreateItemInput = createValidateInputPolicy<
-	BaseContext,
-	typeof createItemSchema
->("ValidateCreateItemInput", createItemSchema);
+export const validateCreateItemInput = createValidateInputPolicy<BaseContext, typeof createItemSchema>(
+	"ValidateCreateItemInput",
+	createItemSchema,
+);
 
-export const validateEditItemInput = createValidateInputPolicy<
-	BaseContext,
-	typeof editItemSchema
->("ValidateEditItemInput", editItemSchema);
+export const validateEditItemInput = createValidateInputPolicy<BaseContext, typeof editItemSchema>(
+	"ValidateEditItemInput",
+	editItemSchema,
+);
 
-export const validateGetItemsListInput = createValidateInputPolicy<
-	BaseContext,
-	typeof itemListQueryInputSchema
->("ValidateGetItemsListInput", itemListQueryInputSchema);
+export const validateGetItemsListInput = createValidateInputPolicy<BaseContext, typeof itemListQueryInputSchema>(
+	"ValidateGetItemsListInput",
+	itemListQueryInputSchema,
+);
 
-export const validateGetItemByIdInput = createValidateInputPolicy<
-	BaseContext,
-	typeof getItemByIdSchema
->("ValidateGetItemByIdInput", getItemByIdSchema);
+export const validateGetItemByIdInput = createValidateInputPolicy<BaseContext, typeof getItemByIdSchema>(
+	"ValidateGetItemByIdInput",
+	getItemByIdSchema,
+);
 
-export const requireItemCreatePermission = createRequirePermissionsPolicy([
-	PERMISSIONS.ITEMS.CREATE,
-]);
+export const requireItemCreatePermission = createRequirePermissionsPolicy([PERMISSIONS.ITEMS.CREATE]);
 
-export const requireItemReadPermission = createRequirePermissionsPolicy([
-	PERMISSIONS.ITEMS.READ,
-]);
+export const requireItemReadPermission = createRequirePermissionsPolicy([PERMISSIONS.ITEMS.READ]);
 
-export const requireItemUpdatePermission = createRequirePermissionsPolicy([
-	PERMISSIONS.ITEMS.UPDATE,
-]);
+export const requireItemUpdatePermission = createRequirePermissionsPolicy([PERMISSIONS.ITEMS.UPDATE]);

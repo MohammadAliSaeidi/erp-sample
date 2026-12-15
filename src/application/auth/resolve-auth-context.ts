@@ -3,9 +3,7 @@ import { IPermissionService } from "@/modules/auth/domain/services/permission.se
 import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
 import { JwtServicePort } from "./jwt.service";
 
-export type ResolveAuthContext = (
-	token: string | null,
-) => Promise<AuthContext | null>;
+export type ResolveAuthContext = (token: string | null) => Promise<AuthContext | null>;
 
 export function buildJwtAuthContextResolver(
 	jwtService: JwtServicePort,
@@ -29,9 +27,7 @@ export function buildJwtAuthContextResolver(
 			};
 		}
 
-		const permissions = await permissionService.getPermissions(
-			payload.roleId,
-		);
+		const permissions = await permissionService.getPermissions(payload.roleId);
 
 		return {
 			...payload,

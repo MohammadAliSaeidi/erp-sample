@@ -14,13 +14,9 @@ export type WsSession = {
 	adminId: string;
 };
 
-export async function getWsSessionAction(
-	storeSlug?: string,
-): Promise<ActionResult<WsSession>> {
+export async function getWsSessionAction(storeSlug?: string): Promise<ActionResult<WsSession>> {
 	try {
-		const authContext = await requireSsrAuth(
-			storeSlug ? { storeSlug } : {},
-		);
+		const authContext = await requireSsrAuth(storeSlug ? { storeSlug } : {});
 
 		const { cookies } = await import("next/headers");
 		const cookieStore = await cookies();
@@ -28,14 +24,10 @@ export async function getWsSessionAction(
 			storeSlug ? { storeSlug } : {},
 			cookieStore.getAll().map((cookie) => cookie.name),
 		);
-		const token = cookieName
-			? (cookieStore.get(cookieName)?.value ?? null)
-			: null;
+		const token = cookieName ? (cookieStore.get(cookieName)?.value ?? null) : null;
 
 		if (!token) {
-			return mapUsecaseErrorToActionResult(
-				new Error("Authentication required"),
-			);
+			return mapUsecaseErrorToActionResult(new Error("Authentication required"));
 		}
 
 		return actionSuccess({

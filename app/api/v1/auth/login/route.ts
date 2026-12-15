@@ -14,8 +14,7 @@ export const POST = async (request: NextRequest) => {
 		const rawBody = await validateRequestJsonBody(request);
 		const storeSlug = resolveStoreSlugFromRequest(request);
 
-		if (!storeSlug)
-			return mapUsecaseErrorToResponse(new BadRequestError());
+		if (!storeSlug) return mapUsecaseErrorToResponse(new BadRequestError());
 
 		const runner = buildUsecaseRunner();
 		const loginResult = await runner.runWithInput(

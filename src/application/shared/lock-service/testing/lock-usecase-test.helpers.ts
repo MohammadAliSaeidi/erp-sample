@@ -1,17 +1,10 @@
 import { brand } from "@/lib/brand";
 import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
 import { Permission } from "@/modules/auth/domain/types/permission.type";
-import type {
-	BaseContext,
-	StoreAuthContext,
-} from "@/src/application/core/usecase/types/context.types";
+import type { BaseContext, StoreAuthContext } from "@/src/application/core/usecase/types/context.types";
 import { LockServicePort } from "@/src/application/shared/lock-service/lock-service.port";
 import { LockKeys } from "@/src/application/shared/lock-service/lock-service.registry";
-import {
-	LockKey,
-	LockResultFailure,
-	LockResultOk,
-} from "@/src/application/shared/lock-service/lock-service.types";
+import { LockKey, LockResultFailure, LockResultOk } from "@/src/application/shared/lock-service/lock-service.types";
 import { IEventPublisherPort } from "@/src/application/shared/ports/event-publisher.port";
 
 export const ITEMS_UPDATE_PERMISSION = "items:update" as Permission;
@@ -69,9 +62,7 @@ export const LOCK_STORE_AUTH_CONTEXT: StoreAuthContext = {
 	permissions: [ITEMS_UPDATE_PERMISSION],
 };
 
-export function lockResultOk(
-	overrides: Partial<LockResultOk> = {},
-): LockResultOk {
+export function lockResultOk(overrides: Partial<LockResultOk> = {}): LockResultOk {
 	return {
 		ok: true,
 		lockedBy: "admin-1",
@@ -81,9 +72,7 @@ export function lockResultOk(
 	};
 }
 
-export function lockResultDenied(
-	overrides: Partial<LockResultFailure> = {},
-): LockResultFailure {
+export function lockResultDenied(overrides: Partial<LockResultFailure> = {}): LockResultFailure {
 	return {
 		ok: false,
 		lockedBy: "other-admin",

@@ -1,7 +1,4 @@
-import {
-	DomainValidationCause,
-	DomainValidationError,
-} from "./errors/validation.error";
+import { DomainValidationCause, DomainValidationError } from "./errors/validation.error";
 
 declare const ValueObjectSealSymbol: unique symbol;
 
@@ -11,10 +8,7 @@ export type SealedValueObject<T, Tag extends string> = Readonly<
 	}
 >;
 
-export type ValueObject<
-	Props extends object,
-	Tag extends string,
-> = SealedValueObject<Props, Tag>;
+export type ValueObject<Props extends object, Tag extends string> = SealedValueObject<Props, Tag>;
 
 export type ValueObjectValidationIssues = readonly DomainValidationCause[];
 
@@ -42,9 +36,7 @@ export type CreateValueObjectFactoryConfig<
 	readonly validateOnHydrate?: boolean;
 };
 
-export const sealValueObject = <T extends object, Tag extends string>(
-	value: T,
-): SealedValueObject<T, Tag> =>
+export const sealValueObject = <T extends object, Tag extends string>(value: T): SealedValueObject<T, Tag> =>
 	Object.freeze(value) as SealedValueObject<T, Tag>;
 
 const assertValid = (issues: ValueObjectValidationIssues): void => {
@@ -62,8 +54,7 @@ export const createValueObjectFactory = <
 ): ValueObjectFactory<Props, TValueObject, Tag> => {
 	const { tag, validate, build, validateOnHydrate = true } = config;
 
-	const seal = (props: Props): TValueObject =>
-		sealValueObject<Props, Tag>(props) as TValueObject;
+	const seal = (props: Props): TValueObject => sealValueObject<Props, Tag>(props) as TValueObject;
 
 	return {
 		tag,

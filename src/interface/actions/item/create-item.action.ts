@@ -13,19 +13,13 @@ import {
 } from "@/src/interface/actions/map-usecase-error-to-action-result";
 import { buildStoreRequestContext } from "@/src/interface/http/build-store-request-context";
 
-export async function createItemAction(
-	rawInput: CreateItemInputDTO,
-): Promise<ActionResult<ItemDTO>> {
+export async function createItemAction(rawInput: CreateItemInputDTO): Promise<ActionResult<ItemDTO>> {
 	try {
 		const authContext = await requireSsrAuth();
 
 		const runner = buildUsecaseRunner();
 		const createdItem = await runner.runWithInput(
-			buildCreateItemRequest(
-				rawInput,
-				buildStoreRequestContext(authContext),
-				createItemDeps,
-			),
+			buildCreateItemRequest(rawInput, buildStoreRequestContext(authContext), createItemDeps),
 		);
 
 		if (createdItem === null) {

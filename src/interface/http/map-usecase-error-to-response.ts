@@ -77,21 +77,12 @@ export function mapUsecaseErrorToResponse(error: unknown): NextResponse {
 		return NextResponse.json({ error: error.message }, { status: 409 });
 	}
 
-	if (
-		error instanceof UnauthorizedError ||
-		error instanceof UnauthenticatedError
-	) {
-		return NextResponse.json(
-			{ error: "Unauthorized", message: error.message },
-			{ status: 401 },
-		);
+	if (error instanceof UnauthorizedError || error instanceof UnauthenticatedError) {
+		return NextResponse.json({ error: "Unauthorized", message: error.message }, { status: 401 });
 	}
 
 	if (error instanceof ForbiddenError) {
-		return NextResponse.json(
-			{ error: "Forbidden", message: error.message },
-			{ status: 403 },
-		);
+		return NextResponse.json({ error: "Forbidden", message: error.message }, { status: 403 });
 	}
 
 	if (error instanceof JSONBodyValidationError) {
@@ -108,8 +99,5 @@ export function mapUsecaseErrorToResponse(error: unknown): NextResponse {
 		);
 	}
 
-	return NextResponse.json(
-		{ error: "Internal Server Error" },
-		{ status: 500 },
-	);
+	return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
 }

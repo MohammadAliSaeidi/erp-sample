@@ -7,17 +7,14 @@ import type { IItemQueryPort } from "../port/item.query.port";
 import type { ItemListQueryInput } from "../schema/item-list-query.schema";
 
 export type GetItemsListUsecaseDeps = {
-  itemsQueryPort: Pick<IItemQueryPort, "getItemDTOList">;
+	itemsQueryPort: Pick<IItemQueryPort, "getItemDTOList">;
 };
 
 export const getItemsListUsecase = defineUsecase<
-  ItemListQueryInput,
-  ItemDTO[],
-  StoreAuthContext,
-  GetItemsListUsecaseDeps
+	ItemListQueryInput,
+	ItemDTO[],
+	StoreAuthContext,
+	GetItemsListUsecaseDeps
 >(async (input, context, deps) =>
-  deps.itemsQueryPort.getItemDTOList(
-    brand<string, "StoreId">(context.storeId) as StoreId,
-    input,
-  ),
+	deps.itemsQueryPort.getItemDTOList(brand<string, "StoreId">(context.storeId) as StoreId, input),
 );

@@ -7,33 +7,33 @@ import type { ISpecificationRepositoryPort } from "@/src/domain/specification/sp
 import { StoreId } from "@/src/domain/store/store-id";
 
 export type GetCategorySpecificationsInputDTO = {
-  categoryId: string;
+	categoryId: string;
 };
 
 export type GetCategorySpecificationsUsecaseDeps = {
-  specificationRepository: Pick<ISpecificationRepositoryPort, "getList">;
+	specificationRepository: Pick<ISpecificationRepositoryPort, "getList">;
 };
 
 export const getCategorySpecificationsUsecase = defineUsecase<
-  GetCategorySpecificationsInputDTO,
-  SpecificationDTO[],
-  StoreAuthContext,
-  GetCategorySpecificationsUsecaseDeps
+	GetCategorySpecificationsInputDTO,
+	SpecificationDTO[],
+	StoreAuthContext,
+	GetCategorySpecificationsUsecaseDeps
 >(async (input, context, deps) => {
-  const specifications = await deps.specificationRepository.getList(
-    brand<string, CategoryId>(input.categoryId) as CategoryId,
-    brand<string, StoreId>(context.storeId) as StoreId,
-  );
+	const specifications = await deps.specificationRepository.getList(
+		brand<string, CategoryId>(input.categoryId) as CategoryId,
+		brand<string, StoreId>(context.storeId) as StoreId,
+	);
 
-  return specifications.map((specification) => ({
-    id: specification.id,
-    name: specification.name,
-    categoryId: specification.categoryId,
-    storeId: specification.storeId,
-    type: specification.type,
-    isRequired: specification.isRequired,
-    isPrimary: specification.isPrimary,
-    specificationValues: specification.specificationValues,
-    isActive: specification.isActive,
-  }));
+	return specifications.map((specification) => ({
+		id: specification.id,
+		name: specification.name,
+		categoryId: specification.categoryId,
+		storeId: specification.storeId,
+		type: specification.type,
+		isRequired: specification.isRequired,
+		isPrimary: specification.isPrimary,
+		specificationValues: specification.specificationValues,
+		isActive: specification.isActive,
+	}));
 });

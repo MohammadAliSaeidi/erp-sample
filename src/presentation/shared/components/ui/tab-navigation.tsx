@@ -1,24 +1,15 @@
 import { AvailableTab } from "@/lib/tabs/types";
 import { Badge } from "@/src/presentation/shared/components/ui/badge";
-import {
-	TabsList,
-	TabsTrigger,
-} from "@/src/presentation/shared/components/ui/tabs";
+import { TabsList, TabsTrigger } from "@/src/presentation/shared/components/ui/tabs";
 
-interface ShadcnTabNavigationProps<
-	TTab extends string,
-	TProps extends Record<string, unknown>,
-> {
+interface ShadcnTabNavigationProps<TTab extends string, TProps extends Record<string, unknown>> {
 	tabs: AvailableTab<TTab, TProps>[];
 	activeTab: TTab;
 	onTabChange: (value: TTab) => void;
 	ariaLabel?: string;
 }
 
-export function ShadcnTabNavigation<
-	TTab extends string,
-	TProps extends Record<string, unknown>,
->({
+export function ShadcnTabNavigation<TTab extends string, TProps extends Record<string, unknown>>({
 	tabs,
 	activeTab,
 	onTabChange,
@@ -32,9 +23,7 @@ export function ShadcnTabNavigation<
 					value={tab.value}
 					disabled={tab.disabled}
 					onClick={() => onTabChange(tab.value)}
-					data-state={
-						activeTab === tab.value ? "active" : "inactive"
-					}
+					data-state={activeTab === tab.value ? "active" : "inactive"}
 				>
 					{tab.icon}
 					{tab.label}

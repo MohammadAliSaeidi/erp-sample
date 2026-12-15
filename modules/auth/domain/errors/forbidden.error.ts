@@ -1,5 +1,5 @@
-export class ForbiddenError extends Error{
-  constructor(){
-    super("Forbidden")
-  }
+export class ForbiddenError extends Error {
+	constructor() {
+		super("Forbidden");
+	}
 }

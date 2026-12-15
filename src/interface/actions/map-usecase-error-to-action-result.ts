@@ -41,20 +41,14 @@ export interface ActionSuccessResult<TData> {
 	data: TData;
 }
 
-export type ActionResult<TData> =
-	| ActionSuccessResult<TData>
-	| ActionFailureResult;
+export type ActionResult<TData> = ActionSuccessResult<TData> | ActionFailureResult;
 
-export const actionSuccess = <TData>(
-	data: TData,
-): ActionSuccessResult<TData> => ({
+export const actionSuccess = <TData>(data: TData): ActionSuccessResult<TData> => ({
 	ok: true,
 	data,
 });
 
-export function mapUsecaseErrorToActionResult(
-	error: unknown,
-): ActionFailureResult {
+export function mapUsecaseErrorToActionResult(error: unknown): ActionFailureResult {
 	if (error instanceof ApplicationBadRequestError) {
 		return {
 			ok: false,
@@ -123,10 +117,7 @@ export function mapUsecaseErrorToActionResult(
 		};
 	}
 
-	if (
-		error instanceof UseCaseForbiddenError ||
-		error instanceof ForbiddenError
-	) {
+	if (error instanceof UseCaseForbiddenError || error instanceof ForbiddenError) {
 		return {
 			ok: false,
 			error: { code: "forbidden", message: error.message },

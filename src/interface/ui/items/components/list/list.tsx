@@ -36,11 +36,5 @@ export default function List() {
 		}),
 	);
 
-	return (
-		<AgGridReact
-			columnDefs={columns}
-			rowData={data ?? []}
-			loading={isFetching}
-		/>
-	);
+	return <AgGridReact columnDefs={columns} rowData={data ?? []} loading={isFetching} />;
 }

@@ -1,6 +1,5 @@
-
 export enum SpecificationValueType {
-  BOOLEAN = 'boolean',
-  STRING = 'string',
-  NUMBER = 'number'
+	BOOLEAN = "boolean",
+	STRING = "string",
+	NUMBER = "number",
 }

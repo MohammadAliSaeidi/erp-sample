@@ -2,45 +2,45 @@ import { IPermissionRepositoryPort } from "@/src/domain/permission/permission-re
 import { Permission } from "../types/permission.type";
 
 export interface IPermissionService {
-  getPermissions(roleId: string): Promise<Permission[]>;
+	getPermissions(roleId: string): Promise<Permission[]>;
 
-  invalidate(roleId: string): void;
+	invalidate(roleId: string): void;
 }
 
 export function buildPermissionService(
-  permissionRepository: IPermissionRepositoryPort,
-  ttlMs = 60_000,
+	permissionRepository: IPermissionRepositoryPort,
+	ttlMs = 60_000,
 ): IPermissionService {
-  const cache = new Map<
-    string,
-    {
-      expires: number;
-      value: Permission[];
-    }
-  >();
+	const cache = new Map<
+		string,
+		{
+			expires: number;
+			value: Permission[];
+		}
+	>();
 
-  async function getPermissions(roleId: string) {
-    const now = Date.now();
+	async function getPermissions(roleId: string) {
+		const now = Date.now();
 
-    const entry = cache.get(roleId);
+		const entry = cache.get(roleId);
 
-    if (entry && entry.expires > now) {
-      return entry.value;
-    }
+		if (entry && entry.expires > now) {
+			return entry.value;
+		}
 
-    const perms = await permissionRepository.getByRoleId(roleId);
+		const perms = await permissionRepository.getByRoleId(roleId);
 
-    cache.set(roleId, {
-      value: perms,
-      expires: now + ttlMs,
-    });
+		cache.set(roleId, {
+			value: perms,
+			expires: now + ttlMs,
+		});
 
-    return perms;
-  }
+		return perms;
+	}
 
-  function invalidate(roleId: string) {
-    cache.delete(roleId);
-  }
+	function invalidate(roleId: string) {
+		cache.delete(roleId);
+	}
 
-  return { getPermissions, invalidate };
+	return { getPermissions, invalidate };
 }

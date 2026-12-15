@@ -1,5 +1,5 @@
 export class CategoryNotFoundError extends Error {
-  constructor(categoryId: string) {
-    super(`Category ${categoryId} not found`);
-  }
+	constructor(categoryId: string) {
+		super(`Category ${categoryId} not found`);
+	}
 }

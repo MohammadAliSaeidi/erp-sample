@@ -2,10 +2,7 @@ import { brand } from "@/lib/brand";
 import { AuthContext } from "@/modules/auth/domain/types/auth-context.type";
 import { Permission } from "@/modules/auth/domain/types/permission.type";
 import { runUsecase } from "@/modules/shared/application/run-use-case";
-import {
-	buildAuthenticatedUsecase,
-	buildPublicUsecase,
-} from "@/modules/shared/application/use-case";
+import { buildAuthenticatedUsecase, buildPublicUsecase } from "@/modules/shared/application/use-case";
 import {
 	UseCaseForbiddenError,
 	UseCaseUnauthorizedError,

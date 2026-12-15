@@ -2,9 +2,7 @@ import { resolveAdminAccessTokenCookieName } from "@/modules/auth/domain/lib/res
 import { NextRequest } from "next/server";
 import { resolveStoreSlugFromRequest } from "../../../modules/auth/adapters/route/with-authorization/resolve-store-slug-from-request";
 
-export const resolveCookieNameFromRequest = (
-	req: NextRequest,
-): string | null => {
+export const resolveCookieNameFromRequest = (req: NextRequest): string | null => {
 	const storeSlug = resolveStoreSlugFromRequest(req);
 	return resolveAdminAccessTokenCookieName(
 		storeSlug ? { storeSlug } : {},

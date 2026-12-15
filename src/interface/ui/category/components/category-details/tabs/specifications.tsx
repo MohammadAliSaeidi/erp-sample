@@ -2,18 +2,13 @@
 
 import { CreateSpecificationModal } from "@/src/interface/ui/specification/components/create-specification-modal";
 import SpecificationsList from "@/src/interface/ui/specification/components/specifications-list/list";
-import {
-	Card,
-	CardContent,
-} from "@/src/presentation/shared/components/ui/card";
+import { Card, CardContent } from "@/src/presentation/shared/components/ui/card";
 
 type CategoryDetailsSpecificationsTabProps = {
 	categoryId: string;
 };
 
-export default function CategoryDetailsSpecificationsTab(
-	props: CategoryDetailsSpecificationsTabProps,
-) {
+export default function CategoryDetailsSpecificationsTab(props: CategoryDetailsSpecificationsTabProps) {
 	const { categoryId } = props;
 
 	return (

@@ -8,27 +8,24 @@ import { Item } from "@/src/domain/item/aggregates/item.aggregate";
 import { StoreId } from "@/src/domain/store/store-id";
 
 export type GetItemByIdInputDTO = {
-  itemId: string;
+	itemId: string;
 };
 
 export type GetItemByIdUsecaseDeps = {
-  itemQuery: Pick<IItemQueryPort, "getItemDTOById">;
+	itemQuery: Pick<IItemQueryPort, "getItemDTOById">;
 };
 
-export const getItemByIdUsecase = defineUsecase<
-  GetItemByIdInputDTO,
-  ItemDTO,
-  StoreAuthContext,
-  GetItemByIdUsecaseDeps
->(async (input, context, deps) => {
-  const item = await deps.itemQuery.getItemDTOById(
-    brand<string, "ItemId">(input.itemId) as Item.Id,
-    brand<string, StoreId>(context.storeId) as StoreId,
-  );
+export const getItemByIdUsecase = defineUsecase<GetItemByIdInputDTO, ItemDTO, StoreAuthContext, GetItemByIdUsecaseDeps>(
+	async (input, context, deps) => {
+		const item = await deps.itemQuery.getItemDTOById(
+			brand<string, "ItemId">(input.itemId) as Item.Id,
+			brand<string, StoreId>(context.storeId) as StoreId,
+		);
 
-  if (!item) {
-    throw new NotFoundError(`Item ${input.itemId} was not found`);
-  }
+		if (!item) {
+			throw new NotFoundError(`Item ${input.itemId} was not found`);
+		}
 
-  return item;
-});
+		return item;
+	},
+);

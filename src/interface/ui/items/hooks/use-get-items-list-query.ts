@@ -4,16 +4,16 @@ import { ITEM_QUERY_KEYS } from "../constants/query-keys";
 import { getItemsList } from "../service/api/get-items-list";
 
 export const buildGetItemListQueryOptions = (apiClient: ApiClient) => {
-  return queryOptions({
-    queryFn: () => getItemsList(apiClient),
-    queryKey: ITEM_QUERY_KEYS.list(),
-  });
+	return queryOptions({
+		queryFn: () => getItemsList(apiClient),
+		queryKey: ITEM_QUERY_KEYS.list(),
+	});
 };
 
 export const useGetItemsListQueryOptions = (apiClient: ApiClient) => {
-  return buildGetItemListQueryOptions(apiClient);
+	return buildGetItemListQueryOptions(apiClient);
 };
 
 export const useGetItemsListQuery = (apiClient: ApiClient) => {
-  return useQuery(useGetItemsListQueryOptions(apiClient));
+	return useQuery(useGetItemsListQueryOptions(apiClient));
 };

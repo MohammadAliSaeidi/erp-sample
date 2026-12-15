@@ -7,28 +7,21 @@ import type { RefreshLockInput } from "@/src/application/shared/lock-service/sch
 import { StoreId } from "@/src/domain/store/store-id";
 
 export type RefreshLockUsecaseDeps = {
-  lockService: LockServicePort;
-  buildLockKey: (storeId: StoreId, entityId: string) => LockKey;
+	lockService: LockServicePort;
+	buildLockKey: (storeId: StoreId, entityId: string) => LockKey;
 };
 
 export type RefreshLockOutput = { ok: boolean };
 
 export const refreshLockUsecase = defineUsecase<
-  RefreshLockInput,
-  RefreshLockOutput,
-  StoreAuthContext,
-  RefreshLockUsecaseDeps
+	RefreshLockInput,
+	RefreshLockOutput,
+	StoreAuthContext,
+	RefreshLockUsecaseDeps
 >(async (input, context, deps) => {
-  const key = deps.buildLockKey(
-    brand<string, StoreId>(context.storeId) as StoreId,
-    input.entityId,
-  );
+	const key = deps.buildLockKey(brand<string, StoreId>(context.storeId) as StoreId, input.entityId);
 
-  const ok = await deps.lockService.refresh(
-    key,
-    brand<string, LockToken>(input.token) as LockToken,
-    input.ttlMs,
-  );
+	const ok = await deps.lockService.refresh(key, brand<string, LockToken>(input.token) as LockToken, input.ttlMs);
 
-  return { ok };
+	return { ok };
 });

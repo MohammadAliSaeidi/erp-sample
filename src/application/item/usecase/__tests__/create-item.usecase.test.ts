@@ -1,19 +1,10 @@
 import { brand } from "@/lib/brand";
-import {
-	requireItemCreatePermission,
-	validateCreateItemInput,
-} from "@/src/application/item/policy/item.policies";
-import {
-	createItemUsecase,
-	type CreateItemUsecaseDeps,
-} from "@/src/application/item/usecase/create-item.usecase";
+import { requireItemCreatePermission, validateCreateItemInput } from "@/src/application/item/policy/item.policies";
+import { createItemUsecase, type CreateItemUsecaseDeps } from "@/src/application/item/usecase/create-item.usecase";
 import { buildRunWithInputRequest } from "@/src/application/core/usecase/factories";
 import { createRequireStoreAuthPolicy } from "@/src/application/core/usecase/policies/common-policies";
 import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
-import type {
-	BaseContext,
-	StoreAuthContext,
-} from "@/src/application/core/usecase/types/context.types";
+import type { BaseContext, StoreAuthContext } from "@/src/application/core/usecase/types/context.types";
 import { Item } from "@/src/domain/item/aggregates/item.aggregate";
 import { StoreId } from "@/src/domain/store/store-id";
 import { ItemDTO } from "../../dto/item.dto";
@@ -68,9 +59,7 @@ const createdItemDto: ItemDTO = {
 	specificationAssignments: [],
 };
 
-function createDeps(
-	overrides: Partial<CreateItemUsecaseDeps> = {},
-): CreateItemUsecaseDeps {
+function createDeps(overrides: Partial<CreateItemUsecaseDeps> = {}): CreateItemUsecaseDeps {
 	const createdItem = Item.restore({
 		id: brand<string, "ItemId">(ITEM_ID) as Item.Id,
 		name: "Latte",
@@ -98,11 +87,7 @@ describe("createItemUsecase.execute", () => {
 	it("creates an item and returns the query DTO", async () => {
 		const deps = createDeps();
 
-		const output = await createItemUsecase.execute(
-			validInput,
-			storeAuthContext,
-			deps,
-		);
+		const output = await createItemUsecase.execute(validInput, storeAuthContext, deps);
 
 		expect(output).toEqual(
 			expect.objectContaining({
@@ -132,11 +117,7 @@ describe("createItemUsecase via runner", () => {
 				input: validInput,
 				context: baseContext,
 				deps,
-				beforePolicies: [
-					validateCreateItemInput,
-					requireStoreAuth,
-					requireItemCreatePermission,
-				] as const,
+				beforePolicies: [validateCreateItemInput, requireStoreAuth, requireItemCreatePermission] as const,
 			}),
 		);
 

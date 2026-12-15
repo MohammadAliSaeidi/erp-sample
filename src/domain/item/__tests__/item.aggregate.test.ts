@@ -9,9 +9,7 @@ import { Category } from "../../category/aggregates/category.aggregate";
 const CATEGORY_ID: CategoryId = brand("018f3c8a-0000-7000-8000-000000000003");
 const SPEC_ID: SpecificationId = brand("018f3c8a-0000-7000-8000-000000000004");
 
-const SPEC_VALUE_ID: SpecificationValueId = brand(
-	"018f3c8a-0000-7000-8000-000000000005",
-);
+const SPEC_VALUE_ID: SpecificationValueId = brand("018f3c8a-0000-7000-8000-000000000005");
 
 describe("Item aggregate", () => {
 	let category: Category.Aggregate;
@@ -58,9 +56,7 @@ describe("Item aggregate", () => {
 				},
 				{
 					specificationId: SPEC_ID,
-					specificationValueId: brand(
-						"018f3c8a-0000-7000-8000-000000000006",
-					),
+					specificationValueId: brand("018f3c8a-0000-7000-8000-000000000006"),
 				},
 			],
 		});
@@ -91,9 +87,7 @@ describe("Item aggregate", () => {
 	});
 
 	it("updates an existing item with validated fields", () => {
-		const id = brand<string, "ItemId">(
-			"018f3c8a-0000-7000-8000-000000000011",
-		) as Item.Id;
+		const id = brand<string, "ItemId">("018f3c8a-0000-7000-8000-000000000011") as Item.Id;
 
 		const item = Item.update({
 			id,

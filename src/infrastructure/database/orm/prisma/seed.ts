@@ -37,12 +37,7 @@ async function main() {
 
 		console.log(`Store: ${store.name} (${store.id})`);
 
-		const catNames = [
-			"Electronics",
-			"Peripherals",
-			"Accessories",
-			"Consumables",
-		];
+		const catNames = ["Electronics", "Peripherals", "Accessories", "Consumables"];
 
 		await Promise.all(
 			catNames.map(async (name) => {

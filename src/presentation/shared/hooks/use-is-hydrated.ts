@@ -17,12 +17,12 @@ import { useEffect, useState } from "react";
  * }
  */
 export const useIsHydrated = (): boolean => {
-  const [isHydrated, setIsHydrated] = useState(false);
+	const [isHydrated, setIsHydrated] = useState(false);
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsHydrated(true);
-  }, []);
+	useEffect(() => {
+		// eslint-disable-next-line react-hooks/set-state-in-effect
+		setIsHydrated(true);
+	}, []);
 
-  return isHydrated;
+	return isHydrated;
 };

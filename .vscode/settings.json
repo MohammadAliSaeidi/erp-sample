@@ -1,16 +1,16 @@
 {
-  "editor.tabSize": 2,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "js/ts.tsdk.path": "node_modules\\typescript\\lib",
-  "jest.jestCommandLine": "npm run test --",
-  "jest.runMode": "watch",
-  "jest.rootPath": ".",
-  "js/ts.tsserver.experimental.enableProjectDiagnostics": true,
-  "[prisma]": {
-    "editor.defaultFormatter": "Prisma.prisma"
-  },
-  "js/ts.experimental.useTsgo": true,
+	"editor.tabSize": 2,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"[json]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"js/ts.tsdk.path": "node_modules\\typescript\\lib",
+	"jest.jestCommandLine": "npm run test --",
+	"jest.runMode": "watch",
+	"jest.rootPath": ".",
+	"js/ts.tsserver.experimental.enableProjectDiagnostics": true,
+	"[prisma]": {
+		"editor.defaultFormatter": "Prisma.prisma"
+	},
+	"js/ts.experimental.useTsgo": true
 }

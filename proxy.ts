@@ -13,19 +13,11 @@ export async function proxy(request: NextRequest) {
 		const storeSlug = getStoreSlugFromPath(request.nextUrl.pathname);
 
 		if (storeSlug) {
-			if (
-				request.nextUrl.pathname.startsWith(
-					`/store/${storeSlug}/admin/login`,
-				)
-			) {
+			if (request.nextUrl.pathname.startsWith(`/store/${storeSlug}/admin/login`)) {
 				return NextResponse.next({
 					request: { headers: requestHeaders },
 				});
-			} else if (
-				request.nextUrl.pathname.startsWith(
-					`/store/${storeSlug}/admin`,
-				)
-			) {
+			} else if (request.nextUrl.pathname.startsWith(`/store/${storeSlug}/admin`)) {
 				const cookieStore = await cookies();
 				const cookieName = resolveAdminAccessTokenCookieName(
 					{ storeSlug },
@@ -33,27 +25,14 @@ export async function proxy(request: NextRequest) {
 				);
 
 				if (!cookieName) {
-					return NextResponse.redirect(
-						new URL(
-							`/store/${storeSlug}/admin/login`,
-							request.url,
-						),
-					);
+					return NextResponse.redirect(new URL(`/store/${storeSlug}/admin/login`, request.url));
 				}
 
-				const token =
-					request.cookies.get(cookieName)?.value ?? null;
-				const payload = token
-					? await jwtService.verify(token)
-					: null;
+				const token = request.cookies.get(cookieName)?.value ?? null;
+				const payload = token ? await jwtService.verify(token) : null;
 
 				if (!payload) {
-					return NextResponse.redirect(
-						new URL(
-							`/store/${storeSlug}/admin/login`,
-							request.url,
-						),
-					);
+					return NextResponse.redirect(new URL(`/store/${storeSlug}/admin/login`, request.url));
 				}
 
 				const now = Date.now();
@@ -61,12 +40,7 @@ export async function proxy(request: NextRequest) {
 				const isInvalidStoreSlug = payload.storeSlug !== storeSlug;
 
 				if (isExpired || isInvalidStoreSlug) {
-					return NextResponse.redirect(
-						new URL(
-							`/store/${storeSlug}/admin/login`,
-							request.url,
-						),
-					);
+					return NextResponse.redirect(new URL(`/store/${storeSlug}/admin/login`, request.url));
 				}
 
 				return NextResponse.next({

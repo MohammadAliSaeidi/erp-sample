@@ -11,7 +11,7 @@ import { useIsHydrated } from "./use-is-hydrated";
  * }
  */
 export function useIsClient() {
-  const isHydrated = useIsHydrated();
+	const isHydrated = useIsHydrated();
 
-  return isHydrated;
+	return isHydrated;
 }

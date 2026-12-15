@@ -1,12 +1,6 @@
 import { ZodError } from "zod";
 
-export type UseCaseErrorCode =
-	| "validation"
-	| "unauthorized"
-	| "forbidden"
-	| "not_found"
-	| "conflict"
-	| "bad_request";
+export type UseCaseErrorCode = "validation" | "unauthorized" | "forbidden" | "not_found" | "conflict" | "bad_request";
 
 export class UseCaseError extends Error {
 	constructor(

@@ -6,16 +6,10 @@ interface ApiClientConfig {
 }
 
 function createApiFetch(config: ApiClientConfig) {
-	return async function apiFetch<T>(
-		url: string,
-		options: FetchOptions = {},
-	): Promise<T> {
+	return async function apiFetch<T>(url: string, options: FetchOptions = {}): Promise<T> {
 		const { skipAuthRedirect = false, ...fetchOptions } = options;
 
-		const resolvedUrl =
-			config.baseUrl && url.startsWith("/")
-				? new URL(url, config.baseUrl).toString()
-				: url;
+		const resolvedUrl = config.baseUrl && url.startsWith("/") ? new URL(url, config.baseUrl).toString() : url;
 
 		console.log("config.baseUrl", config.baseUrl);
 
@@ -32,9 +26,7 @@ function createApiFetch(config: ApiClientConfig) {
 
 		if (!response.ok) {
 			const error = await response.json().catch(() => ({}));
-			throw new Error(
-				error.message ?? `HTTP error: ${response.status}`,
-			);
+			throw new Error(error.message ?? `HTTP error: ${response.status}`);
 		}
 
 		return response.json() as Promise<T>;
@@ -61,7 +53,6 @@ export function createApiClient(config: ApiClientConfig): ApiClient {
 				body: JSON.stringify(body),
 			}),
 
-		delete: (url, options) =>
-			apiFetch(url, { ...options, method: "DELETE" }),
+		delete: (url, options) => apiFetch(url, { ...options, method: "DELETE" }),
 	};
 }

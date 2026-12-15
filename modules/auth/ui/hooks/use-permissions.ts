@@ -15,7 +15,6 @@ export const usePermissions = () => {
 
 	return {
 		permissions,
-		can: (required: Permission | Permission[]): boolean =>
-			can(permissions, required),
+		can: (required: Permission | Permission[]): boolean => can(permissions, required),
 	};
 };

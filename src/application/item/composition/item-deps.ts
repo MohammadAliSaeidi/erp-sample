@@ -6,18 +6,18 @@ import { itemQueryAdapter } from "@/src/infrastructure/database/adapters/item/it
 import { itemRepositoryAdapter } from "@/src/infrastructure/database/adapters/item/item-repository.adapter";
 
 export const itemDeps = {
-  create: {
-    itemRepository: itemRepositoryAdapter,
-    itemQuery: itemQueryAdapter,
-  } satisfies CreateItemUsecaseDeps,
-  edit: {
-    itemRepository: itemRepositoryAdapter,
-    itemQuery: itemQueryAdapter,
-  } satisfies EditItemUsecaseDeps,
-  list: {
-    itemsQueryPort: itemQueryAdapter,
-  } satisfies GetItemsListUsecaseDeps,
-  getById: {
-    itemQuery: itemQueryAdapter,
-  } satisfies GetItemByIdUsecaseDeps,
+	create: {
+		itemRepository: itemRepositoryAdapter,
+		itemQuery: itemQueryAdapter,
+	} satisfies CreateItemUsecaseDeps,
+	edit: {
+		itemRepository: itemRepositoryAdapter,
+		itemQuery: itemQueryAdapter,
+	} satisfies EditItemUsecaseDeps,
+	list: {
+		itemsQueryPort: itemQueryAdapter,
+	} satisfies GetItemsListUsecaseDeps,
+	getById: {
+		itemQuery: itemQueryAdapter,
+	} satisfies GetItemByIdUsecaseDeps,
 };

@@ -13,8 +13,7 @@ export async function getServerBaseUrl(): Promise<string> {
 	}
 
 	const headersList = await headers();
-	const host =
-		headersList.get("x-forwarded-host") ?? headersList.get("host");
+	const host = headersList.get("x-forwarded-host") ?? headersList.get("host");
 
 	if (!host) return "http://localhost:3000";
 

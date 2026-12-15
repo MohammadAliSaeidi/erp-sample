@@ -10,10 +10,7 @@ type CategorySpecificationsRouteContext = {
 	params: Promise<{ categoryId: string }>;
 };
 
-const getCategorySpecificationsHandler = async (
-	request: NextRequest,
-	context: CategorySpecificationsRouteContext,
-) => {
+const getCategorySpecificationsHandler = async (request: NextRequest, context: CategorySpecificationsRouteContext) => {
 	const authContext = await resolveAuthContextFromNextRequest(request);
 
 	try {

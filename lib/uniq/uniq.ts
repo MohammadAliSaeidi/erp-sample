@@ -38,24 +38,21 @@ export type UniqueKey = string | number | symbol;
  * // ]
  *
  */
-export function uniq<T>(
-  items: readonly T[],
-  getKey: (item: T) => UniqueKey
-): T[] {
-  const seenKeys = new Set<UniqueKey>();
+export function uniq<T>(items: readonly T[], getKey: (item: T) => UniqueKey): T[] {
+	const seenKeys = new Set<UniqueKey>();
 
-  const uniqueItems: T[] = [];
+	const uniqueItems: T[] = [];
 
-  for (const item of items) {
-    const key = getKey(item);
+	for (const item of items) {
+		const key = getKey(item);
 
-    if (seenKeys.has(key)) {
-      continue;
-    }
+		if (seenKeys.has(key)) {
+			continue;
+		}
 
-    seenKeys.add(key);
-    uniqueItems.push(item);
-  }
+		seenKeys.add(key);
+		uniqueItems.push(item);
+	}
 
-  return uniqueItems;
+	return uniqueItems;
 }

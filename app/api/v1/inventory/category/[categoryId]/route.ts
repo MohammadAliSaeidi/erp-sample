@@ -14,21 +14,14 @@ type CategoryRouteContext = {
 	params: Promise<{ categoryId: string }>;
 };
 
-const getCategoryByIdHandler = async (
-	request: NextRequest,
-	context: CategoryRouteContext,
-) => {
+const getCategoryByIdHandler = async (request: NextRequest, context: CategoryRouteContext) => {
 	const authContext = await resolveAuthContextFromNextRequest(request);
 
 	try {
 		const { categoryId } = await context.params;
 		const runner = buildUsecaseRunner();
 		const category = await runner.runWithInput(
-			buildGetCategoryByIdRequest(
-				{ categoryId },
-				buildStoreRequestContext(authContext),
-				categoryDeps.getById,
-			),
+			buildGetCategoryByIdRequest({ categoryId }, buildStoreRequestContext(authContext), categoryDeps.getById),
 		);
 
 		return NextResponse.json(category);
@@ -37,10 +30,7 @@ const getCategoryByIdHandler = async (
 	}
 };
 
-const updateCategoryHandler = async (
-	request: NextRequest,
-	context: CategoryRouteContext,
-) => {
+const updateCategoryHandler = async (request: NextRequest, context: CategoryRouteContext) => {
 	const authContext = await resolveAuthContextFromNextRequest(request);
 
 	try {
@@ -53,11 +43,7 @@ const updateCategoryHandler = async (
 
 		const runner = buildUsecaseRunner();
 		const updatedCategory = await runner.runWithInput(
-			buildUpdateCategoryRequest(
-				rawInput,
-				buildStoreRequestContext(authContext),
-				categoryDeps.update,
-			),
+			buildUpdateCategoryRequest(rawInput, buildStoreRequestContext(authContext), categoryDeps.update),
 		);
 
 		return NextResponse.json(updatedCategory);

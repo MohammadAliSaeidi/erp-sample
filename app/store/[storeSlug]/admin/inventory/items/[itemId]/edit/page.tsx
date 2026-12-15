@@ -15,11 +15,7 @@ export default async function ItemEditPage(props: ItemEditPageProps) {
 	return (
 		<div className="p-6 space-y-4">
 			<h1 className="text-lg font-semibold">Edit item</h1>
-			<ItemEditLockShell
-				storeId={String(authContext.storeId)}
-				itemId={itemId}
-				storeSlug={storeSlug}
-			/>
+			<ItemEditLockShell storeId={String(authContext.storeId)} itemId={itemId} storeSlug={storeSlug} />
 		</div>
 	);
 }

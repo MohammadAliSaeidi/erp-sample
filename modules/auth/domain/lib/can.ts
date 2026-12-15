@@ -39,10 +39,7 @@ import { Permission } from "../types/permission.type";
  *   }
  * }, [userPermissions]);
  */
-export const can = (
-  userPermissions: Permission[],
-  required: Permission | Permission[],
-): boolean => {
-  const requirements = Array.isArray(required) ? required : [required];
-  return requirements.every((p) => userPermissions.includes(p));
+export const can = (userPermissions: Permission[], required: Permission | Permission[]): boolean => {
+	const requirements = Array.isArray(required) ? required : [required];
+	return requirements.every((p) => userPermissions.includes(p));
 };

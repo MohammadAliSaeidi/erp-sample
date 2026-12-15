@@ -5,16 +5,16 @@ import type { UpdateCategoryUsecaseDeps } from "@/src/application/category/useca
 import { categoryRepositoryAdapter } from "@/src/infrastructure/database/adapters/category/category-repository.adapter";
 
 export const categoryDeps = {
-  create: {
-    categoryRepository: categoryRepositoryAdapter,
-  } satisfies CreateCategoryUsecaseDeps,
-  list: {
-    categoryRepository: categoryRepositoryAdapter,
-  } satisfies ListCategoriesUsecaseDeps,
-  getById: {
-    categoryRepository: categoryRepositoryAdapter,
-  } satisfies GetCategoryByIdUsecaseDeps,
-  update: {
-    categoryRepository: categoryRepositoryAdapter,
-  } satisfies UpdateCategoryUsecaseDeps,
+	create: {
+		categoryRepository: categoryRepositoryAdapter,
+	} satisfies CreateCategoryUsecaseDeps,
+	list: {
+		categoryRepository: categoryRepositoryAdapter,
+	} satisfies ListCategoriesUsecaseDeps,
+	getById: {
+		categoryRepository: categoryRepositoryAdapter,
+	} satisfies GetCategoryByIdUsecaseDeps,
+	update: {
+		categoryRepository: categoryRepositoryAdapter,
+	} satisfies UpdateCategoryUsecaseDeps,
 };

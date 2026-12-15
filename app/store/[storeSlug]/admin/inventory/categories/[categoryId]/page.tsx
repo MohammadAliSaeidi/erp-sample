@@ -26,11 +26,7 @@ export default async function CategoryDetailsPage(props: CategoryDetailsProps) {
 
 	const runner = buildUsecaseRunner();
 	const category = await runner.runWithInput(
-		buildGetCategoryByIdRequest(
-			{ categoryId },
-			buildStoreRequestContext(authContext),
-			categoryDeps.getById,
-		),
+		buildGetCategoryByIdRequest({ categoryId }, buildStoreRequestContext(authContext), categoryDeps.getById),
 	);
 
 	const specifications = await runner.runWithInput(
@@ -45,10 +41,7 @@ export default async function CategoryDetailsPage(props: CategoryDetailsProps) {
 
 	queryClient.setQueryData(CATEGORY_QUERY_KEYS.detail(categoryId), category);
 
-	queryClient.setQueryData(
-		CATEGORY_SPECIFICATIONS_QUERY_KEYS.list(categoryId),
-		specifications,
-	);
+	queryClient.setQueryData(CATEGORY_SPECIFICATIONS_QUERY_KEYS.list(categoryId), specifications);
 
 	return (
 		<>

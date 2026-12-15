@@ -1,10 +1,6 @@
 "use client";
 
-import {
-	Popover,
-	PopoverAnchor,
-	PopoverContent,
-} from "@/src/presentation/shared/components/ui/popover";
+import { Popover, PopoverAnchor, PopoverContent } from "@/src/presentation/shared/components/ui/popover";
 import type { ReactNode } from "react";
 import type { ComboboxAdapterProps } from "./combobox.adapter.types";
 import { ComboboxProvider } from "./combobox.context";
@@ -18,8 +14,7 @@ type Props<T> = ComboboxAdapterProps<T> & {
 };
 
 export function Combobox<T>(props: Props<T>) {
-	const { children, menu, className, contentClassName, ...adapterProps } =
-		props;
+	const { children, menu, className, contentClassName, ...adapterProps } = props;
 	const cb = useComboboxAdapter<T>(adapterProps);
 	const menuProps = cb.getMenuProps({}, { suppressRefError: true });
 
@@ -36,9 +31,7 @@ export function Combobox<T>(props: Props<T>) {
 					}
 				}}
 			>
-				<PopoverAnchor className={className}>
-					{children}
-				</PopoverAnchor>
+				<PopoverAnchor className={className}>{children}</PopoverAnchor>
 
 				<PopoverContent
 					{...menuProps}

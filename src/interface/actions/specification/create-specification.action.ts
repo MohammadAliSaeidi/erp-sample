@@ -20,14 +20,9 @@ export async function createSpecificationAction(
 		const authContext = await requireSsrAuth();
 
 		const runner = buildUsecaseRunner();
-		const createdSpecification: SpecificationDTO =
-			await runner.runWithInput(
-				buildCreateSpecificationRequest(
-					rawInput,
-					buildStoreRequestContext(authContext),
-					specificationDeps.create,
-				),
-			);
+		const createdSpecification: SpecificationDTO = await runner.runWithInput(
+			buildCreateSpecificationRequest(rawInput, buildStoreRequestContext(authContext), specificationDeps.create),
+		);
 
 		return actionSuccess(createdSpecification);
 	} catch (error) {

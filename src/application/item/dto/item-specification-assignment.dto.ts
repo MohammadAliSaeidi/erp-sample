@@ -2,9 +2,6 @@ import { Specification } from "@/src/domain/specification/aggregates/specificati
 import { SpecificationValue } from "@/src/domain/specification/specification-value.entity";
 
 export type ItemSpecificationAssignmentDTO = {
-	specification: Pick<
-		Specification.Aggregate,
-		"isActive" | "isPrimary" | "isRequired" | "name" | "type" | "id"
-	>;
+	specification: Pick<Specification.Aggregate, "isActive" | "isPrimary" | "isRequired" | "name" | "type" | "id">;
 	specificationValue: SpecificationValue;
 };

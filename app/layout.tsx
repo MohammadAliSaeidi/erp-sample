@@ -1,10 +1,6 @@
 import { Toaster } from "@/src/presentation/shared/components/ui/sonner";
 
-import {
-	DEFAULT_LOCALE,
-	LOCALE_COOKIE,
-	getTextDirection,
-} from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, getTextDirection } from "@/lib/i18n/config";
 
 import { roboto } from "@/lib/fonts";
 
@@ -40,11 +36,7 @@ export default async function RootLayout({
 			<body className={`${roboto.className} antialiased`}>
 				<Toaster />
 
-				<NextTopLoader
-					color="var(--primary)"
-					shadow={false}
-					showSpinner={false}
-				/>
+				<NextTopLoader color="var(--primary)" shadow={false} showSpinner={false} />
 
 				<Providers dir={dir}>{children}</Providers>
 			</body>

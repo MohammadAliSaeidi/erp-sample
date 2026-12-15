@@ -24,47 +24,19 @@ export default function Breadcrumb(props: BreadcrumbProps) {
 			<BreadcrumbList>
 				<BreadcrumbItem>
 					<BreadcrumbLink asChild>
-						<Link
-							href={
-								storeSlug
-									? URLS.STORE.ADMIN.DASHBOARD(
-											storeSlug,
-										)
-									: "#"
-							}
-						>
-							Dashboard
-						</Link>
+						<Link href={storeSlug ? URLS.STORE.ADMIN.DASHBOARD(storeSlug) : "#"}>Dashboard</Link>
 					</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>
 					<BreadcrumbLink asChild>
-						<Link
-							href={
-								storeSlug
-									? URLS.STORE.ADMIN.INVENTORY.INDEX(
-											storeSlug,
-										)
-									: "#"
-							}
-						>
-							Inventory
-						</Link>
+						<Link href={storeSlug ? URLS.STORE.ADMIN.INVENTORY.INDEX(storeSlug) : "#"}>Inventory</Link>
 					</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>
 					<BreadcrumbLink asChild>
-						<Link
-							href={
-								storeSlug
-									? URLS.STORE.ADMIN.INVENTORY.CATEGORIES.LIST(
-											storeSlug,
-										)
-									: "#"
-							}
-						>
+						<Link href={storeSlug ? URLS.STORE.ADMIN.INVENTORY.CATEGORIES.LIST(storeSlug) : "#"}>
 							Categories
 						</Link>
 					</BreadcrumbLink>
@@ -72,9 +44,7 @@ export default function Breadcrumb(props: BreadcrumbProps) {
 				{categoryName && (
 					<>
 						<BreadcrumbSeparator />
-						<BreadcrumbItem className="text-primary">
-							{categoryName}
-						</BreadcrumbItem>
+						<BreadcrumbItem className="text-primary">{categoryName}</BreadcrumbItem>
 					</>
 				)}
 			</BreadcrumbList>

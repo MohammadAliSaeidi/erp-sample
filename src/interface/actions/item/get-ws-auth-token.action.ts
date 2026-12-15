@@ -11,9 +11,7 @@ export type WsAuthTokenDTO = {
 	token: string;
 };
 
-export async function getWsAuthTokenAction(
-	storeSlug?: string,
-): Promise<ActionResult<WsAuthTokenDTO>> {
+export async function getWsAuthTokenAction(storeSlug?: string): Promise<ActionResult<WsAuthTokenDTO>> {
 	try {
 		await requireSsrAuth({ storeSlug });
 		const token = await getSsrAccessToken({ storeSlug });

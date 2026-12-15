@@ -9,14 +9,14 @@ import { usePermissions } from "../hooks/use-permissions";
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 type ProtectedRouteProps = {
-  permission: Permission | Permission[];
-  children: ReactNode;
-  // Where to send unauthenticated users (default: /login)
-  loginPath?: string;
-  // Where to send authenticated but unauthorized users (default: /unauthorized)
-  unauthorizedPath?: string;
-  // Custom fallback instead of redirect — useful for inline 403 pages
-  fallback?: ReactNode;
+	permission: Permission | Permission[];
+	children: ReactNode;
+	// Where to send unauthenticated users (default: /login)
+	loginPath?: string;
+	// Where to send authenticated but unauthorized users (default: /unauthorized)
+	unauthorizedPath?: string;
+	// Custom fallback instead of redirect — useful for inline 403 pages
+	fallback?: ReactNode;
 };
 
 // ─── ProtectedRoute ───────────────────────────────────────────────────────────
@@ -29,23 +29,23 @@ type ProtectedRouteProps = {
 //   </ProtectedRoute>
 
 export const ProtectedRoute = ({
-  permission,
-  children,
-  loginPath = "/login",
-  unauthorizedPath = "/unauthorized",
-  fallback,
+	permission,
+	children,
+	loginPath = "/login",
+	unauthorizedPath = "/unauthorized",
+	fallback,
 }: ProtectedRouteProps) => {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const { can } = usePermissions();
+	const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+	const { can } = usePermissions();
 
-  if (!isAuthenticated) {
-    redirect(loginPath);
-  }
+	if (!isAuthenticated) {
+		redirect(loginPath);
+	}
 
-  if (!can(permission)) {
-    if (fallback) return <>{fallback}</>;
-    redirect(unauthorizedPath);
-  }
+	if (!can(permission)) {
+		if (fallback) return <>{fallback}</>;
+		redirect(unauthorizedPath);
+	}
 
-  return <>{children}</>;
+	return <>{children}</>;
 };

@@ -7,8 +7,7 @@ type JoinItemPayload = { storeId: string; itemId: string };
 type JoinAdminPayload = { adminId: string };
 
 const storeRoom = (storeId: string) => `store:${storeId}`;
-const itemRoom = (storeId: string, itemId: string) =>
-	`store:${storeId}:item:${itemId}`;
+const itemRoom = (storeId: string, itemId: string) => `store:${storeId}:item:${itemId}`;
 const adminRoom = (adminId: string) => `admin:${adminId}`;
 
 type SocketAuthContext = {
@@ -16,10 +15,7 @@ type SocketAuthContext = {
 	adminId: string;
 };
 
-function canJoinStore(
-	authContext: SocketAuthContext | undefined,
-	storeId: string,
-): boolean {
+function canJoinStore(authContext: SocketAuthContext | undefined, storeId: string): boolean {
 	return authContext != null && String(authContext.storeId) === storeId;
 }
 
@@ -42,9 +38,7 @@ export function buildSocketServer(httpServer: HttpServer) {
 
 		socket.on("join-store", ({ storeId }: JoinStorePayload) => {
 			if (!canJoinStore(socket.data.authContext, storeId)) {
-				console.warn(
-					`[ws] rejected join-store for storeId=${storeId}`,
-				);
+				console.warn(`[ws] rejected join-store for storeId=${storeId}`);
 				return;
 			}
 			socket.join(storeRoom(storeId));
@@ -56,9 +50,7 @@ export function buildSocketServer(httpServer: HttpServer) {
 
 		socket.on("join-item", ({ storeId, itemId }: JoinItemPayload) => {
 			if (!canJoinStore(socket.data.authContext, storeId)) {
-				console.warn(
-					`[ws] rejected join-item for storeId=${storeId}`,
-				);
+				console.warn(`[ws] rejected join-item for storeId=${storeId}`);
 				return;
 			}
 			socket.join(itemRoom(storeId, itemId));
@@ -69,16 +61,9 @@ export function buildSocketServer(httpServer: HttpServer) {
 		});
 
 		socket.on("join-admin", ({ adminId }: JoinAdminPayload) => {
-			const authContext = socket.data.authContext as
-				| SocketAuthContext
-				| undefined;
-			if (
-				authContext == null ||
-				String(authContext.adminId) !== adminId
-			) {
-				console.warn(
-					`[ws] rejected join-admin for adminId=${adminId}`,
-				);
+			const authContext = socket.data.authContext as SocketAuthContext | undefined;
+			if (authContext == null || String(authContext.adminId) !== adminId) {
+				console.warn(`[ws] rejected join-admin for adminId=${adminId}`);
 				return;
 			}
 			socket.join(adminRoom(adminId));

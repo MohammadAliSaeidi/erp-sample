@@ -29,10 +29,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
 
 	const runner = buildUsecaseRunner();
 	const categories = await runner.runWithoutInput(
-		buildListCategoriesRequest(
-			buildStoreRequestContext(authContext),
-			categoryDeps.list,
-		),
+		buildListCategoriesRequest(buildStoreRequestContext(authContext), categoryDeps.list),
 	);
 
 	const queryClient = getQueryClient();
@@ -41,9 +38,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
 	return (
 		<>
 			<Breadcrumb />
-			<Link
-				href={URLS.STORE.ADMIN.INVENTORY.CATEGORIES.CREATE(storeSlug)}
-			>
+			<Link href={URLS.STORE.ADMIN.INVENTORY.CATEGORIES.CREATE(storeSlug)}>
 				<Button variant="default" aria-label="Create Category">
 					<PlusIcon />
 					Create Category

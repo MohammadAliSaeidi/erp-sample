@@ -16,10 +16,7 @@ const getCategoriesHandler = async (request: NextRequest) => {
 	try {
 		const runner = buildUsecaseRunner();
 		const categories = await runner.runWithoutInput(
-			buildListCategoriesRequest(
-				buildStoreRequestContext(authContext),
-				categoryDeps.list,
-			),
+			buildListCategoriesRequest(buildStoreRequestContext(authContext), categoryDeps.list),
 		);
 
 		return NextResponse.json(categories);
@@ -35,11 +32,7 @@ const createCategoryHandler = async (request: NextRequest) => {
 		const rawBody = await validateRequestJsonBody(request);
 		const runner = buildUsecaseRunner();
 		const createdCategory = await runner.runWithInput(
-			buildCreateCategoryRequest(
-				rawBody,
-				buildStoreRequestContext(authContext),
-				categoryDeps.create,
-			),
+			buildCreateCategoryRequest(rawBody, buildStoreRequestContext(authContext), categoryDeps.create),
 		);
 
 		return NextResponse.json(createdCategory, { status: 201 });

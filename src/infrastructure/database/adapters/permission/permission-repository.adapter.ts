@@ -6,26 +6,23 @@ export interface IPermissionRepositoryAdapterBuilder {
 	(prismaDB: PrismaClient): IPermissionRepositoryPort;
 }
 
-export const buildPermissionRepositoryAdapter: IPermissionRepositoryAdapterBuilder =
-	(prisma: PrismaClient): IPermissionRepositoryPort => ({
-		getByRoleId: async (roleId: string) => {
-			const permissionsOfTheRole =
-				await prisma.rolePermission.findMany({
-					where: {
-						roleId: roleId,
-					},
+export const buildPermissionRepositoryAdapter: IPermissionRepositoryAdapterBuilder = (
+	prisma: PrismaClient,
+): IPermissionRepositoryPort => ({
+	getByRoleId: async (roleId: string) => {
+		const permissionsOfTheRole = await prisma.rolePermission.findMany({
+			where: {
+				roleId: roleId,
+			},
+			select: {
+				permission: {
 					select: {
-						permission: {
-							select: {
-								key: true,
-							},
-						},
+						key: true,
 					},
-				});
+				},
+			},
+		});
 
-			return permissionsOfTheRole.map(
-				(permission): Permission =>
-					permission.permission.key as Permission,
-			);
-		},
-	});
+		return permissionsOfTheRole.map((permission): Permission => permission.permission.key as Permission);
+	},
+});

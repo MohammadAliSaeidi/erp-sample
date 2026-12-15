@@ -13,9 +13,7 @@ export const uuidV7Pattern: RegExp =
 
 export const uuidV7Regex = new RegExp(`^${uuidV7Pattern.source}$`);
 
-export const lockKeyRegex = new RegExp(
-	`^store:${uuidV7Pattern.source}:item:${uuidV7Pattern.source}$`,
-);
+export const lockKeyRegex = new RegExp(`^store:${uuidV7Pattern.source}:item:${uuidV7Pattern.source}$`);
 
 export const lockKeySchema = z.string().regex(lockKeyRegex).brand("LockKey");
 

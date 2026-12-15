@@ -1,7 +1,4 @@
-import {
-	ForbiddenError,
-	UnauthorizedError,
-} from "@/src/application/core/errors/application.error";
+import { ForbiddenError, UnauthorizedError } from "@/src/application/core/errors/application.error";
 import { buildUsecaseRunner } from "@/src/application/core/usecase/runner/runner";
 import { itemLockDeps } from "@/src/application/item/composition/item-lock-deps";
 import { buildAcquireLockRequest } from "@/src/application/shared/lock-service/composition/lock-requests";
@@ -38,12 +35,7 @@ describe("acquire edit item lock", () => {
 			lockService.acquire.mockResolvedValue(lockResultOk());
 
 			await runner.runWithInput(
-				buildAcquireLockRequest(
-					ACQUIRE_LOCK_INPUT,
-					LOCK_BASE_CONTEXT,
-					deps,
-					[PERMISSIONS.ITEMS.UPDATE],
-				),
+				buildAcquireLockRequest(ACQUIRE_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 			);
 
 			expect(lockService.acquire).toHaveBeenCalledWith(
@@ -58,12 +50,7 @@ describe("acquire edit item lock", () => {
 			lockService.acquire.mockResolvedValue(acquired);
 
 			await runner.runWithInput(
-				buildAcquireLockRequest(
-					ACQUIRE_LOCK_INPUT,
-					LOCK_BASE_CONTEXT,
-					deps,
-					[PERMISSIONS.ITEMS.UPDATE],
-				),
+				buildAcquireLockRequest(ACQUIRE_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 			);
 
 			expect(events.publish).toHaveBeenCalledWith(
@@ -80,17 +67,10 @@ describe("acquire edit item lock", () => {
 		});
 
 		it("publishes item.lock.denied when another admin holds the lock", async () => {
-			lockService.acquire.mockResolvedValue(
-				lockResultDenied({ lockedBy: "other-admin" }),
-			);
+			lockService.acquire.mockResolvedValue(lockResultDenied({ lockedBy: "other-admin" }));
 
 			const result = await runner.runWithInput(
-				buildAcquireLockRequest(
-					ACQUIRE_LOCK_INPUT,
-					LOCK_BASE_CONTEXT,
-					deps,
-					[PERMISSIONS.ITEMS.UPDATE],
-				),
+				buildAcquireLockRequest(ACQUIRE_LOCK_INPUT, LOCK_BASE_CONTEXT, deps, [PERMISSIONS.ITEMS.UPDATE]),
 			);
 
 			expect(result.ok).toBe(false);

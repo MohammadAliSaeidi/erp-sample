@@ -10,16 +10,8 @@ import { Combobox } from "@/src/interface/ui/components/combobox/combobox";
 import { ComboboxList } from "@/src/interface/ui/components/combobox/combobox-list";
 import { ComboboxTrigger } from "@/src/interface/ui/components/combobox/combobox.trigger";
 import { Button } from "@/src/presentation/shared/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardFooter,
-} from "@/src/presentation/shared/components/ui/card";
-import {
-	Field,
-	FieldError,
-	FieldLabel,
-} from "@/src/presentation/shared/components/ui/field";
+import { Card, CardContent, CardFooter } from "@/src/presentation/shared/components/ui/card";
+import { Field, FieldError, FieldLabel } from "@/src/presentation/shared/components/ui/field";
 import { Input } from "@/src/presentation/shared/components/ui/input";
 import { Textarea } from "@/src/presentation/shared/components/ui/textarea";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -47,20 +39,17 @@ export default function CreateItemForm() {
 		},
 	});
 
-	const { mutate: mutateCreateItem, isPending: isMutateCreateItemPending } =
-		useCreateItemMutation(
-			createApiClient({
-				redirectHandler: new ClientRedirectHandler(),
-			}),
-		);
+	const { mutate: mutateCreateItem, isPending: isMutateCreateItemPending } = useCreateItemMutation(
+		createApiClient({
+			redirectHandler: new ClientRedirectHandler(),
+		}),
+	);
 
 	const handleCreateItem = (formData: z.input<typeof createItemSchema>) => {
 		console.log(formData);
 		mutateCreateItem(formData, {
 			onSuccess: () => {
-				toast.success(
-					`Item "${formData.name}" has been created successfully`,
-				);
+				toast.success(`Item "${formData.name}" has been created successfully`);
 				form.reset();
 			},
 		});
@@ -87,11 +76,7 @@ export default function CreateItemForm() {
 									placeholder="Must Be Unique. Ex: Phones, Cars, ELectronics, etc."
 									autoComplete="off"
 								/>
-								{fieldState.invalid && (
-									<FieldError
-										errors={[fieldState.error]}
-									/>
-								)}
+								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 							</Field>
 						)}
 					/>
@@ -108,11 +93,7 @@ export default function CreateItemForm() {
 									placeholder="et-61q-123"
 									autoComplete="off"
 								/>
-								{fieldState.invalid && (
-									<FieldError
-										errors={[fieldState.error]}
-									/>
-								)}
+								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 							</Field>
 						)}
 					/>
@@ -130,12 +111,8 @@ export default function CreateItemForm() {
 									value={field.value}
 									onChange={(value) => {
 										console.log(value);
-										if (value)
-											field.onChange(value);
-										else
-											field.onChange(
-												undefined,
-											);
+										if (value) field.onChange(value);
+										else field.onChange(undefined);
 									}}
 									placeholder="Select A Category"
 									menu={<ComboboxList />}
@@ -156,11 +133,7 @@ export default function CreateItemForm() {
 									id="create-item-field--description"
 									aria-invalid={fieldState.invalid}
 								/>
-								{fieldState.invalid && (
-									<FieldError
-										errors={[fieldState.error]}
-									/>
-								)}
+								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 							</Field>
 						)}
 					/>
@@ -174,20 +147,12 @@ export default function CreateItemForm() {
 									{...field}
 									id="create-item-field--price"
 									aria-invalid={fieldState.invalid}
-									onChange={(e) =>
-										field.onChange(
-											Number(e.target.value),
-										)
-									}
+									onChange={(e) => field.onChange(Number(e.target.value))}
 									placeholder="100,000$"
 									autoComplete="off"
 									type="number"
 								/>
-								{fieldState.invalid && (
-									<FieldError
-										errors={[fieldState.error]}
-									/>
-								)}
+								{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 							</Field>
 						)}
 					/>

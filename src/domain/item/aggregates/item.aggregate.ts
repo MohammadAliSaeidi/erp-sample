@@ -1,8 +1,4 @@
-import {
-	Aggregate as AggregateBase,
-	AggregateId,
-	createAggregateFactory,
-} from "@/src/domain/core/entity";
+import { Aggregate as AggregateBase, AggregateId, createAggregateFactory } from "@/src/domain/core/entity";
 import {
 	DomainInvalidAmountError,
 	DomainRequiredFieldError,
@@ -64,49 +60,17 @@ export namespace Item {
 		validate: (p) => {
 			const i: DomainValidationCause[] = [];
 			if (!p.name.trim()) i.push(new DomainRequiredFieldError("name"));
-			if (!p.number.trim())
-				i.push(new DomainRequiredFieldError("number"));
+			if (!p.number.trim()) i.push(new DomainRequiredFieldError("number"));
 			if (!Number.isFinite(p.price) || p.price < 0)
-				i.push(
-					new DomainInvalidAmountError(
-						"price",
-						"price must be zero or positive",
-					),
-				);
+				i.push(new DomainInvalidAmountError("price", "price must be zero or positive"));
 			if (p.cost !== null && (!Number.isFinite(p.cost) || p.cost < 0))
-				i.push(
-					new DomainInvalidAmountError(
-						"cost",
-						"cost must be zero or positive",
-					),
-				);
-			if (
-				new Set(p.specValues.map((x) => String(x.specificationId)))
-					.size !== p.specValues.length
-			)
-				i.push(
-					new DomainInvalidAmountError(
-						"specValues",
-						"duplicate specification",
-					),
-				);
-			if (
-				new Set(p.vendors.map((x) => String(x.vendorId))).size !==
-				p.vendors.length
-			)
-				i.push(
-					new DomainInvalidAmountError(
-						"vendors",
-						"duplicate vendor",
-					),
-				);
+				i.push(new DomainInvalidAmountError("cost", "cost must be zero or positive"));
+			if (new Set(p.specValues.map((x) => String(x.specificationId))).size !== p.specValues.length)
+				i.push(new DomainInvalidAmountError("specValues", "duplicate specification"));
+			if (new Set(p.vendors.map((x) => String(x.vendorId))).size !== p.vendors.length)
+				i.push(new DomainInvalidAmountError("vendors", "duplicate vendor"));
 			if (p.vendors.filter((x) => x.isPreferred).length > 1)
-				i.push(
-					new DomainInvalidAmountError(
-						"vendors",
-						"only one preferred vendor allowed",
-					),
-				);
+				i.push(new DomainInvalidAmountError("vendors", "only one preferred vendor allowed"));
 			return i;
 		},
 		build: (id, p) => ({
@@ -132,17 +96,7 @@ export namespace Item {
 	});
 
 	type CreateProps = Partial<
-		Pick<
-			Data,
-			| "storeId"
-			| "sku"
-			| "barcode"
-			| "unit"
-			| "cost"
-			| "isActive"
-			| "isDeleted"
-			| "vendors"
-		>
+		Pick<Data, "storeId" | "sku" | "barcode" | "unit" | "cost" | "isActive" | "isDeleted" | "vendors">
 	> & {
 		name: string;
 		number: string;
@@ -166,11 +120,13 @@ export namespace Item {
 		isActive: p.isActive ?? true,
 		specValues:
 			p.specValues ??
-			[...new Map((p.specificationAssignments ?? []).map((x) => [String(x.specificationId), x])).values()].map((x) => ({
-				specificationId: x.specificationId,
-				type: "OPTION" as const,
-				optionId: x.specificationValueId,
-			})),
+			[...new Map((p.specificationAssignments ?? []).map((x) => [String(x.specificationId), x])).values()].map(
+				(x) => ({
+					specificationId: x.specificationId,
+					type: "OPTION" as const,
+					optionId: x.specificationValueId,
+				}),
+			),
 		vendors: p.vendors ?? [],
 		createdAt: new Date(),
 		updatedAt: new Date(),
@@ -205,11 +161,8 @@ export namespace Item {
 		});
 	}
 	export const update = restore;
-	
-	export function withChanges(
-		entity: Aggregate,
-		patch: Partial<Data>,
-	): Aggregate {
+
+	export function withChanges(entity: Aggregate, patch: Partial<Data>): Aggregate {
 		const { id, ...current } = entity;
 		const updated = {
 			...current,
@@ -220,11 +173,8 @@ export namespace Item {
 		if (issues.length) throw new DomainValidationError(issues);
 		return factory.fromPersistence({ id, ...updated });
 	}
-	export const changePrice = (
-		entity: Aggregate,
-		price: number,
-		now = new Date(),
-	) => withChanges(entity, { price, updatedAt: now });
+	export const changePrice = (entity: Aggregate, price: number, now = new Date()) =>
+		withChanges(entity, { price, updatedAt: now });
 	export const deactivate = (entity: Aggregate, now = new Date()) =>
 		withChanges(entity, { isActive: false, updatedAt: now });
 	export const softDelete = (entity: Aggregate, now = new Date()) =>
@@ -233,53 +183,28 @@ export namespace Item {
 			isActive: false,
 			updatedAt: now,
 		});
-	export function assignSpecValue(
-		entity: Aggregate,
-		value: SpecValue,
-		now = new Date(),
-	): Aggregate {
+	export function assignSpecValue(entity: Aggregate, value: SpecValue, now = new Date()): Aggregate {
 		return withChanges(entity, {
-			specValues: [
-				...entity.specValues.filter(
-					(x) => x.specificationId !== value.specificationId,
-				),
-				value,
-			],
+			specValues: [...entity.specValues.filter((x) => x.specificationId !== value.specificationId), value],
 			updatedAt: now,
 		});
 	}
-	export function removeSpecValue(
-		entity: Aggregate,
-		specificationId: SpecificationId,
-		now = new Date(),
-	): Aggregate {
+	export function removeSpecValue(entity: Aggregate, specificationId: SpecificationId, now = new Date()): Aggregate {
 		return withChanges(entity, {
-			specValues: entity.specValues.filter(
-				(x) => x.specificationId !== specificationId,
-			),
+			specValues: entity.specValues.filter((x) => x.specificationId !== specificationId),
 			updatedAt: now,
 		});
 	}
-	export function setVendor(
-		entity: Aggregate,
-		link: VendorLink,
-		now = new Date(),
-	): Aggregate {
+	export function setVendor(entity: Aggregate, link: VendorLink, now = new Date()): Aggregate {
 		const vendors = [
 			...entity.vendors
 				.filter((x) => x.vendorId !== link.vendorId)
-				.map((x) =>
-					link.isPreferred ? { ...x, isPreferred: false } : x,
-				),
+				.map((x) => (link.isPreferred ? { ...x, isPreferred: false } : x)),
 			link,
 		];
 		return withChanges(entity, { vendors, updatedAt: now });
 	}
-	export function removeVendor(
-		entity: Aggregate,
-		vendorId: VendorId,
-		now = new Date(),
-	): Aggregate {
+	export function removeVendor(entity: Aggregate, vendorId: VendorId, now = new Date()): Aggregate {
 		return withChanges(entity, {
 			vendors: entity.vendors.filter((x) => x.vendorId !== vendorId),
 			updatedAt: now,

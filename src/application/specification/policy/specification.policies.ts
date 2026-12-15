@@ -17,8 +17,6 @@ export const validateGetCategorySpecificationsInput = createValidateInputPolicy<
 	typeof getCategorySpecificationsSchema
 >("ValidateGetCategorySpecificationsInput", getCategorySpecificationsSchema);
 
-export const requireSpecificationCreatePermission =
-	createRequirePermissionsPolicy([PERMISSIONS.SPECIFICATION.CREATE]);
+export const requireSpecificationCreatePermission = createRequirePermissionsPolicy([PERMISSIONS.SPECIFICATION.CREATE]);
 
-export const requireSpecificationReadPermission =
-	createRequirePermissionsPolicy([PERMISSIONS.SPECIFICATION.READ]);
+export const requireSpecificationReadPermission = createRequirePermissionsPolicy([PERMISSIONS.SPECIFICATION.READ]);

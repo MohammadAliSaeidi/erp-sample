@@ -23,11 +23,7 @@ export default async function ItemsPage(props: ItemPageProps) {
 
 	const runner = buildUsecaseRunner();
 	const items: ItemDTO[] = await runner.runWithInput(
-		buildGetItemsListRequest(
-			{},
-			buildStoreRequestContext(authContext),
-			itemDeps.list,
-		),
+		buildGetItemsListRequest({}, buildStoreRequestContext(authContext), itemDeps.list),
 	);
 
 	const queryClient = getQueryClient();

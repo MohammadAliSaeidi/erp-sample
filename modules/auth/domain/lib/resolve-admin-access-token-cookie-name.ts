@@ -17,9 +17,7 @@ export const resolveAdminAccessTokenCookieName = (
 		return getAdminAccessTokenCookieName(input.storeSlug);
 	}
 
-	const matches = allCookieNames.filter((cookieName) =>
-		cookieName.startsWith(ADMIN_ACCESS_TOKEN_COOKIE_PREFIX),
-	);
+	const matches = allCookieNames.filter((cookieName) => cookieName.startsWith(ADMIN_ACCESS_TOKEN_COOKIE_PREFIX));
 
 	if (matches.length === 1) return matches[0];
 	return null;
