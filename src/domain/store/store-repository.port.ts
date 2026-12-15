@@ -1,5 +1,6 @@
 import { LoginStoreDTO } from "@/src/application/auth/usecase/login.usecase";
+import { Slug } from "./value-objects/slug.vo";
 
 export type StoreRepositoryPort = {
-	findStoreBySlug: (storeSlug: string) => Promise<LoginStoreDTO | null>;
+	findStoreBySlug: (storeSlug: Slug) => Promise<LoginStoreDTO | null>;
 };
